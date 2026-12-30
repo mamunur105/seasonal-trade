@@ -1,0 +1,44 @@
+# Technology Stack
+
+## Confirmed
+
+Approved in [ADR-001](../DECISIONS/ADR-001-TECHNOLOGY-STACK.md).
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js / React |
+| Language | TypeScript |
+| Backend | Next.js server-side capabilities |
+| Database | PostgreSQL |
+| ORM | Prisma |
+
+## Proposed
+
+Not approved. Do not install or depend on these yet.
+
+| Area | Proposal | Decision |
+|---|---|---|
+| Styling | Tailwind CSS | PD-09 |
+
+## Open
+
+No option has been selected. Details are in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+
+| Area | Decision |
+|---|---|
+| Authentication provider or library | PD-01 |
+| Versions and package manager | PD-06 |
+| Test tools and continuous integration | PD-08 |
+| UI, validation, and chart libraries | PD-09 |
+| Hosting and deployment | PD-10 |
+| Caching, including Redis | PD-11 |
+| Queues or background jobs | PD-12 |
+| File or object storage | PD-13 |
+| External services | PD-14 |
+
+## Rules
+
+1. Do not add a technology, service, or significant dependency without user approval.
+2. Record an approved addition in an ADR when it is significant, then update this page.
+3. Check the official documentation for the version in use before relying on an API. Next.js and Prisma APIs change between major versions.
+4. Once PD-06 is resolved, record the chosen versions here.
