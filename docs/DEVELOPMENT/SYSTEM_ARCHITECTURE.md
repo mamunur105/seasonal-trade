@@ -2,13 +2,13 @@
 
 This page describes the high-level structure. Detailed designs are written per module when each sub-project begins.
 
-**Status:** the technologies and tenant rules are Accepted. The layering below is a **proposed** baseline, to be confirmed in the sub-project 01 design.
+**Status:** the technologies, tenant rules, and [API interface](#api-interface) are Accepted. The rest of the layering below is a **proposed** baseline, to be confirmed in the sub-project 01 design.
 
 ## Overview
 
 ```mermaid
 flowchart TD
-    B[Browser: React interface] --> E[Server entry points: Next.js]
+    B[Browser: React interface] --> E[API: Next.js Route Handlers]
     E --> S[Business logic by module]
     S --> D[Data-access layer: tenant and permission enforcement]
     D --> P[Prisma]
@@ -20,11 +20,17 @@ flowchart TD
 | Layer | Responsibility | Must not |
 |---|---|---|
 | Interface | Display data and collect input | Decide authorization or hold business rules |
-| Server entry points | Validate input, call business logic, return safe results | Query the database directly |
+| API (Route Handlers) | Validate input, call business logic, return safe results | Query the database directly |
 | Business logic | Apply business rules and coordinate transactions | Depend on interface code |
 | Data access | Establish the User and Organization context, enforce access, run queries | Accept an unverified Organization ID |
 
-Server entry points include pages that load data, Server Actions, and Route Handlers. How they are divided is open (PD-07).
+## API Interface
+
+Approved in [PD-07](../DECISIONS/README.md#resolved):
+
+- Route Handlers are the application's only API interface. Server Actions are not used.
+- The web application uses the Route Handler API. If a mobile app is built in the future, it will use the same API.
+- Business logic lives in shared server-side functions or services, so it is never implemented twice.
 
 ## Module Dependencies
 
@@ -49,7 +55,7 @@ Later modules may also use earlier modules directly. Earlier modules must not de
 
 ## Open Decisions
 
-PD-07, PD-10 to PD-14, and PD-18 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-10 to PD-13, and PD-18 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
 
 ## Related Documents
 

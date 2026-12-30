@@ -12,7 +12,7 @@ The system supports both methods, and a User signs in with either one (AUT-1):
 | Email Magic Link | A login link is sent to the User's email address. Clicking it authenticates the User. |
 | Email OTP | A one-time code is sent to the User's email address. Entering it authenticates the User. |
 
-Password-based login is excluded (AUT-2).
+Password-based login is excluded (AUT-2). Sign-in and invitation emails are sent through [Resend](TECHNOLOGY_STACK.md#email).
 
 ## Organization Invitations
 
@@ -53,7 +53,7 @@ If any check fails, stop the operation.
 ## Where Checks Run
 
 - Enforce checks inside the server-only data-access layer, close to the data.
-- Every Server Action and Route Handler must be protected by those checks, because each can be called without visiting a page.
+- Every Route Handler must be protected by those checks, because each can be called without visiting a page.
 - Proxy (formerly middleware), layout, and page checks may improve navigation but are never sufficient on their own. This follows the official [Next.js data security guidance](https://nextjs.org/docs/app/guides/data-security).
 - Hiding a button is a usability feature, not authorization.
 

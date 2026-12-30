@@ -12,6 +12,20 @@ Approved in [ADR-001](../DECISIONS/ADR-001-TECHNOLOGY-STACK.md).
 | Database | PostgreSQL |
 | ORM | Prisma |
 
+### Versions and Package Manager
+
+Approved in [PD-06](../DECISIONS/README.md#resolved).
+
+| Item | Decision |
+|---|---|
+| Next.js, TypeScript, PostgreSQL, Prisma | Latest stable. Exact version numbers are set at project setup |
+| Node.js | Latest LTS. The exact version number is set at project setup |
+| Package manager | pnpm |
+
+### Email
+
+Approved in [PD-14](../DECISIONS/README.md#resolved). **Resend** sends Magic Link, OTP, and Organization invitation emails. An SMS provider is out of scope.
+
 ## Proposed
 
 Not approved. Do not install or depend on these yet.
@@ -27,18 +41,16 @@ No option has been selected. Details are in the [pending decisions register](../
 | Area | Decision |
 |---|---|
 | Authentication provider or library | Not covered by [PD-01](../DECISIONS/README.md#resolved) |
-| Versions and package manager | PD-06 |
 | Test tools and continuous integration | PD-08 |
 | UI, validation, and chart libraries | PD-09 |
 | Hosting and deployment | PD-10 |
 | Caching, including Redis | PD-11 |
 | Queues or background jobs | PD-12 |
 | File or object storage | PD-13 |
-| External services | PD-14 |
 
 ## Rules
 
 1. Do not add a technology, service, or significant dependency without user approval.
 2. Record an approved addition in an ADR when it is significant, then update this page.
 3. Check the official documentation for the version in use before relying on an API. Next.js and Prisma APIs change between major versions.
-4. Once PD-06 is resolved, record the chosen versions here.
+4. Record the exact version numbers here at project setup.

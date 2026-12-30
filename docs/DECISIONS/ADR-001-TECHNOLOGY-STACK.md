@@ -53,4 +53,7 @@ Both were presented to the user before the selection. The user did not record sp
 - [ADR-002: Multi-tenant architecture](ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
 - Authentication methods: [PD-01](README.md#resolved), Accepted. The provider is still open
-- Pending: PD-06 to PD-14
+- Versions and package manager: [PD-06](README.md#resolved), Accepted
+- API interface: [PD-07](README.md#resolved), Accepted
+- Email provider: [PD-14](README.md#resolved), Accepted
+- Pending: PD-08 to PD-13

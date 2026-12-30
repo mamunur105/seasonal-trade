@@ -12,7 +12,7 @@ These standards apply once implementation is approved. Formatting and lint confi
 ## Structure
 
 1. Organize business logic by module, matching the [roadmap](PROJECT_OVERVIEW.md#roadmap).
-2. Keep server entry points thin. Business rules belong in the business logic layer.
+2. Use Route Handlers for the API and keep them thin. Do not use Server Actions. Business rules belong in shared server-side functions or services ([API Interface](SYSTEM_ARCHITECTURE.md#api-interface)).
 3. Access the database only through the data-access layer.
 4. Mark server-only code so that it cannot be bundled for the browser.
 5. Implement each business rule once. Search for an existing implementation before adding one.

@@ -51,8 +51,8 @@ See [Authentication and Authorization](../../DEVELOPMENT/AUTHENTICATION_AUTHORIZ
 
 From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register):
 
-- **Before design is complete:** PD-07, PD-14, PD-15, PD-28, PD-30
-- **Before implementation:** PD-06, PD-08, PD-09
+- **Before design is complete:** PD-15, PD-28, PD-30
+- **Before implementation:** PD-08, PD-09
 
 Also needed before design is complete: the points that PD-01, PD-03, and PD-05 [do not cover](../../DECISIONS/README.md#resolved).
 

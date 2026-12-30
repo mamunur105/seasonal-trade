@@ -57,15 +57,12 @@ Every open question has one ID here. Other documents link to the ID instead of r
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-06 | Versions of Next.js, Prisma, PostgreSQL and Node.js, and the package manager | Sub-project 01 implementation |
-| PD-07 | When to use Server Actions and when to use Route Handlers | Sub-project 01 design |
 | PD-08 | Test tools and continuous integration | Sub-project 01 implementation |
 | PD-09 | Styling and supporting libraries (UI, validation, charts). Tailwind CSS is **proposed** for styling | Sub-project 01 implementation; charts by 06 |
 | PD-10 | Hosting, deployment, environments, backup and recovery | Before first deployment |
 | PD-11 | Caching, including whether Redis is needed | When a measured need appears |
 | PD-12 | Background jobs or queues | When a feature needs them |
 | PD-13 | File or object storage | When a feature needs it |
-| PD-14 | External services such as email or SMS delivery | Sub-project 01 design. Sign-in and invitations need email delivery |
 
 ### Inventory and Purchasing
 
@@ -110,13 +107,16 @@ PD-21 is listed early on purpose. Costing determines what the inventory ledger a
 
 ### Resolved
 
-| ID | Status | Date | Decision | Not covered, still open for the sub-project 01 design |
+| ID | Status | Date | Decision | Not covered, still open |
 |---|---|---|---|---|
 | PD-01 | Accepted | 2026-12-30 | Passwordless email sign-in, supporting both Magic Link and OTP. No password-based login. See [Authentication Methods](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authentication-methods) | Provider or library, and session strategy |
 | PD-02 | Accepted | 2026-12-30 | One shared PostgreSQL database, `organization_id` on Organization-owned records, and server-side membership and permission checks. See [Multi-Tenant Architecture](../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md#database-layout) | None |
 | PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The list of permissions, and whether a non-Owner may grant them |
 | PD-04 | Accepted | 2026-12-30 | The creator becomes the Owner, every Organization has an Owner, and there is no Ownership Transfer. See [Owner Protection](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#owner-protection-and-escalation) | None. No other way to become an Owner is approved |
 | PD-05 | Accepted | 2026-12-30 | Users join by email invitation from an Owner, with acceptance and confirmation before access. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) | What the confirmation consists of, how a User leaves, and what happens to their permissions |
+| PD-06 | Accepted | 2026-12-30 | Latest stable Next.js, TypeScript, PostgreSQL, and Prisma, and the latest LTS release of Node.js, with pnpm as the package manager. Exact version numbers are set at project setup. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#versions-and-package-manager) | None |
+| PD-07 | Accepted | 2026-12-30 | Route Handlers are the only API interface. Server Actions are not used. See [API Interface](../DEVELOPMENT/SYSTEM_ARCHITECTURE.md#api-interface) | None |
+| PD-14 | Accepted | 2026-12-30 | Resend is the email provider for Magic Link, OTP, and Organization invitations. SMS is out of scope. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#email) | None |
 
 ## Approved Business Rules
 
@@ -133,4 +133,4 @@ These rules were approved directly by the user and are not pending. The full wor
 | ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
 | RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |
 
-**Label note:** the approval requests called Organization creation "PD-06" and invitation validity "PD-07". Those IDs already belong to other decisions in this register, which are still pending. The approved rules are therefore identified as ORG-11 and ORG-12 (creation), and ORG-15 and ORG-16 (invitation validity).
+**Label note:** the approval requests called Organization creation "PD-06" and invitation validity "PD-07". Those IDs belong to other decisions in this register: versions (PD-06) and the server interface (PD-07). The approved rules are therefore identified as ORG-11 and ORG-12 (creation), and ORG-15 and ORG-16 (invitation validity).
