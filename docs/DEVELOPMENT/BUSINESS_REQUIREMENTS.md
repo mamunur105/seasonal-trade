@@ -13,6 +13,24 @@ Unanswered questions are in the [pending decisions register](../DECISIONS/README
 | ORG-3 | Products, purchases, sales, expenses, inventory, market prices, and reports belong to an Organization. |
 | ORG-4 | Data from different Organizations is never mixed. |
 | ORG-5 | There is no Branch entity in the current scope. |
+| ORG-6 | A User can work in multiple Organizations simultaneously and is not restricted to one active Organization at a time. |
+| ORG-7 | A User can access data only within Organizations where they have the necessary permissions. |
+| ORG-8 | Every Organization has an Owner. Ownership Transfer is not part of the approved scope. |
+| ORG-9 | A User joins an existing Organization only through an email invitation sent by its Owner. |
+| ORG-10 | An invited User has no access to the Organization until they have accepted the invitation and completed the required confirmation. |
+| ORG-11 | The User who creates an Organization automatically becomes its Owner. |
+| ORG-12 | Organization Name is the only information required to create an Organization. All other information is optional and can be added later. |
+| ORG-13 | Organization Owners can edit their Organization's name. This does not change the Organization ID or affect existing Purchases, Sales, Inventory records, or Reports. |
+| ORG-14 | Business records relate to an Organization through its stable identifier, never its name. |
+
+The invitation steps are in [Authentication and Authorization](AUTHENTICATION_AUTHORIZATION.md#organization-invitations).
+
+## Authentication
+
+| ID | Rule |
+|---|---|
+| AUT-1 | Users sign in by email, using either a Magic Link or a one-time code (OTP). Both methods are supported. |
+| AUT-2 | Password-based login is not part of the authentication model. |
 
 ## Access
 
@@ -20,12 +38,10 @@ Unanswered questions are in the [pending decisions register](../DECISIONS/README
 |---|---|
 | ACC-1 | Permissions are assigned directly to individual Users. |
 | ACC-2 | There are no roles or role-based permission bundles. |
-| ACC-3 | Permission assignments are scoped appropriately. |
+| ACC-3 | Permissions are scoped at the Organization level. There are no separate Storage-level permissions. |
 | ACC-4 | Owners retain full access to their Organizations, and ownership is protected. |
-| ACC-5 | Permission changes are auditable. |
+| ACC-5 | Every permission added or revoked is recorded in an audit log, limited to the [approved fields](AUTHENTICATION_AUTHORIZATION.md#audit). |
 | ACC-6 | Unauthorized Users cannot escalate permissions. |
-
-Open: PD-03, PD-04, PD-05.
 
 ## Storage
 
@@ -123,6 +139,7 @@ Open: PD-21, PD-25, PD-27. No profit formula is approved until PD-21 and PD-25 a
 | RPT-4 | Reports cover expenses and realized and unrealized profit/loss. |
 | RPT-5 | Reports cover monthly and yearly business performance. |
 | RPT-6 | Transactional and market price history is retained and available for at least five years, including in graphs. |
+| RPT-7 | Every report is specific to one Organization. Combining data from multiple Organizations in a report is not allowed, and no setting, permission, configuration, or approval process may enable it. This is a permanent rule within the approved project scope. |
 
 Open: PD-28, PD-29.
 

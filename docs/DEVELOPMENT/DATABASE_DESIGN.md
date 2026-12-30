@@ -29,13 +29,15 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 
 | Requirement | Source |
 |---|---|
-| Every business record can be attributed to exactly one Organization. | ORG-3, ORG-4 |
+| All Organizations share one PostgreSQL database. | [PD-02](../DECISIONS/README.md#resolved) |
+| Every Organization-owned business record contains `organization_id`. | PD-02, ORG-3, ORG-4 |
+| Relationships use the stable Organization identifier, never the name. | ORG-13, ORG-14 |
 | Related records always belong to the same Organization. | ORG-4, STO-2 |
 | Stock is identified by Product and Storage together. | STO-4 |
 | Each movement references the transaction that caused it. | INV-4 |
 | Allocation holds quantities without repeating the Purchase cost. | PUR-3, PUR-4 |
 | A new market price is a new record. | MKT-3 |
-| Permission changes leave an audit record. | ACC-5 |
+| Each permission change leaves an audit record with the approved fields only. | ACC-5 |
 
 ## Proposed Design Rules
 
@@ -51,4 +53,4 @@ To be confirmed in the sub-project 01 design:
 
 ## Open Decisions
 
-PD-02, PD-15 to PD-24, PD-28, and PD-31 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-15 to PD-24, PD-28, and PD-31 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).

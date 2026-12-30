@@ -49,4 +49,7 @@ The approved requirements stated this model directly. These alternatives are rec
 
 - [ADR-001: Technology stack](ADR-001-TECHNOLOGY-STACK.md)
 - [ADR-002: Multi-tenant architecture](ADR-002-MULTI-TENANT-ARCHITECTURE.md)
-- Pending: PD-03, PD-04, PD-05
+- Membership by invitation: [PD-05](README.md#resolved), Accepted
+- Ownership Transfer: not part of the approved scope (ORG-8 in [Business Requirements](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#organizations))
+- Permission scope: [PD-03](README.md#resolved), Accepted. Organization level only, with no Storage-level permissions
+- Ownership: [PD-04](README.md#resolved), Accepted

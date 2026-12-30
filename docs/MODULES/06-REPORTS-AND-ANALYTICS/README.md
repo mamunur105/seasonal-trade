@@ -8,7 +8,9 @@ Turn recorded data into reports and graphs that show how an Organization is perf
 
 **In scope:** reports and historical graphs based on data from earlier modules.
 
-**Out of scope:** new transaction types, customer analytics, and reports that combine Organizations.
+**Out of scope:** new transaction types and customer analytics.
+
+**Prohibited:** reports that combine data from multiple Organizations (RPT-7).
 
 ## Features
 
@@ -33,10 +35,11 @@ All earlier modules:
 
 ## Business Rules
 
-RPT-1 to RPT-6 and PNL-1 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, and PNL-1 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
+- Every report, graph, and export covers exactly one Organization. No setting, permission, configuration, or approval process may enable combined Organization reporting. This restriction is permanent (RPT-7).
 - Reports reuse the calculations from earlier modules and do not redefine stock, cost, or profit.
 - Reports and exports follow the same isolation and permission rules as other data.
 - Realized and unrealized figures are always labelled separately.

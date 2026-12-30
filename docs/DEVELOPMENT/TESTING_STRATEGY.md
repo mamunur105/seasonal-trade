@@ -28,7 +28,7 @@ For each protected operation, test:
 - A signed-out visitor
 - A User without access to the Organization
 - A member without the required permission
-- A member with the permission in the wrong scope
+- A User who holds the permission only in a different Organization
 - A member with the correct permission
 - An Owner
 

@@ -57,8 +57,6 @@ Every open question has one ID here. Other documents link to the ID instead of r
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-01 | Authentication provider or library, sign-in methods, and session strategy | Sub-project 01 design |
-| PD-02 | Tenant isolation mechanism: database layout, and whether PostgreSQL row-level security backs up application checks | Sub-project 01 design |
 | PD-06 | Versions of Next.js, Prisma, PostgreSQL and Node.js, and the package manager | Sub-project 01 implementation |
 | PD-07 | When to use Server Actions and when to use Route Handlers | Sub-project 01 design |
 | PD-08 | Test tools and continuous integration | Sub-project 01 implementation |
@@ -67,15 +65,7 @@ Every open question has one ID here. Other documents link to the ID instead of r
 | PD-11 | Caching, including whether Redis is needed | When a measured need appears |
 | PD-12 | Background jobs or queues | When a feature needs them |
 | PD-13 | File or object storage | When a feature needs it |
-| PD-14 | External services such as email or SMS delivery | Sub-project 01 design, if sign-up or invitations need them |
-
-### Organizations and Access
-
-| ID | Decision needed | Needed by |
-|---|---|---|
-| PD-03 | Permission catalog and structure, including which permissions apply per Organization and which per Storage | Sub-project 01 design |
-| PD-04 | Ownership: one or several Owners, and the rules for transfer | Sub-project 01 design |
-| PD-05 | How a User joins or leaves an Organization, and what happens to their permissions | Sub-project 01 design |
+| PD-14 | External services such as email or SMS delivery | Sub-project 01 design. Sign-in and invitations need email delivery |
 
 ### Inventory and Purchasing
 
@@ -120,4 +110,24 @@ PD-21 is listed early on purpose. Costing determines what the inventory ledger a
 
 ### Resolved
 
-None yet.
+| ID | Status | Date | Decision | Not covered, still open for the sub-project 01 design |
+|---|---|---|---|---|
+| PD-01 | Accepted | 2026-12-30 | Passwordless email sign-in, supporting both Magic Link and OTP. No password-based login. See [Authentication Methods](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authentication-methods) | Provider or library, and session strategy |
+| PD-02 | Accepted | 2026-12-30 | One shared PostgreSQL database, `organization_id` on Organization-owned records, and server-side membership and permission checks. See [Multi-Tenant Architecture](../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md#database-layout) | None |
+| PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The list of permissions, and whether a non-Owner may grant them |
+| PD-04 | Accepted | 2026-12-30 | The creator becomes the Owner, every Organization has an Owner, and there is no Ownership Transfer. See [Owner Protection](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#owner-protection-and-escalation) | None. No other way to become an Owner is approved |
+| PD-05 | Accepted | 2026-12-30 | Users join by email invitation from an Owner, with acceptance and confirmation before access. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) | What the confirmation consists of, how a User leaves, and what happens to their permissions |
+
+## Approved Business Rules
+
+These rules were approved directly by the user and are not pending. The full wording is in [Business Requirements](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+
+| Rules | Approved decision | Date |
+|---|---|---|
+| ORG-8 | Every Organization has an Owner. Ownership Transfer is not part of the approved scope | 2026-12-30 |
+| ORG-11, ORG-12 | Creating an Organization requires only a name, and the creator becomes its Owner | 2026-12-30 |
+| ORG-13, ORG-14 | Owners can edit the Organization name. Identifiers and existing records are unaffected | 2026-12-30 |
+| ACC-5 | Permission changes are logged with five approved fields | 2026-12-30 |
+| ORG-6 | A User can work in multiple Organizations simultaneously | 2026-12-30 |
+| ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
+| RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |

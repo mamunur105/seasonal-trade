@@ -1,24 +1,50 @@
 # Authentication and Authorization
 
-- **Authentication** establishes who the User is. The provider and session strategy are **open** (PD-01).
+- **Authentication** establishes who the User is. Passwordless email sign-in is **approved** ([PD-01](../DECISIONS/README.md#resolved)). The provider or library and the session strategy are still **open**.
 - **Authorization** decides what the User may do. The model is **approved** in [ADR-003](../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md).
+
+## Authentication Methods
+
+The system supports both methods, and a User signs in with either one (AUT-1):
+
+| Method | How it works |
+|---|---|
+| Email Magic Link | A login link is sent to the User's email address. Clicking it authenticates the User. |
+| Email OTP | A one-time code is sent to the User's email address. Entering it authenticates the User. |
+
+Password-based login is excluded (AUT-2).
+
+## Organization Invitations
+
+This is the only way to join an existing Organization (ORG-9, [PD-05](../DECISIONS/README.md#resolved)):
+
+1. An Organization Owner invites a User by email.
+2. The invited User receives an invitation link at that email address.
+3. The User opens the link and accepts the invitation.
+4. The User completes the required confirmation.
+5. The User receives access to the Organization.
+
+There is no access before step 4 is complete (ORG-10). What the confirmation consists of is settled in the sub-project 01 design.
+
+Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 
 ## Authorization Rules
 
 1. Assign permissions directly to individual Users.
 2. Do not create roles, groups, templates, or presets that act as permission bundles.
-3. Scope every assignment. A permission in one Organization grants nothing in another.
-4. Deny by default. A missing permission means no access.
-5. Owners have full access to their own Organizations only.
+3. Scope every permission to one Organization. It grants nothing in another.
+4. Do not create separate Storage-level permissions. A permission applies across the Organization (ACC-3).
+5. Deny by default. A missing permission means no access.
+6. Owners have full access to their own Organizations only.
 
 ## Check Order
 
 For every protected operation, on the server:
 
 1. Is the User signed in?
-2. Does the User have access to this Organization?
-3. Is the User an Owner, or do they hold the required permission in the required scope?
-4. Do the target records belong to this Organization, and to a permitted Storage where that applies?
+2. Is the User a member of this Organization, or its Owner?
+3. Is the User an Owner, or do they hold the required permission in this Organization?
+4. Do the target records belong to this Organization?
 
 If any check fails, stop the operation.
 
@@ -31,21 +57,26 @@ If any check fails, stop the operation.
 
 ## Owner Protection and Escalation
 
+- The User who creates an Organization automatically becomes its Owner (ORG-11).
 - Permission assignments cannot reduce an Owner's access.
-- An Organization must not be left without an Owner.
+- Every Organization has an Owner, and must not be left without one (ORG-8).
 - Changing permissions is itself a protected action.
 - Users cannot increase their own access.
 
-Whether a non-Owner may grant permissions, and which ones, is part of PD-03. The number of Owners and the transfer process are PD-04.
+Ownership Transfer is not part of the approved scope and must not be introduced.
 
 ## Audit
 
-Every permission change leaves a record. The proposed minimum content is who made the change, whose access changed, the Organization and scope, what changed, and when. Audit records cannot be edited through the application.
+Whenever an Organization permission is added or revoked, record exactly these fields (ACC-5):
 
-## Storage-Level Permissions
+1. The User who performed the change
+2. The Organization
+3. The User whose permission was changed
+4. The permission added or revoked
+5. The date and time of the change
 
-Storage-level scope must be considered in the sub-project 01 design, although Storages are built in sub-project 02. The permission structure should allow for it without requiring a redesign.
+Do not extend the audit log beyond these fields.
 
 ## Open Decisions
 
-PD-01, PD-03, PD-04, and PD-05 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+The points that PD-01, PD-03, and PD-05 [do not cover](../DECISIONS/README.md#resolved).

@@ -49,4 +49,5 @@ The approved requirements stated this model directly. These alternatives are rec
 
 - [ADR-001: Technology stack](ADR-001-TECHNOLOGY-STACK.md)
 - [ADR-003: Direct Permission Assignment](ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
-- Pending: PD-02, PD-28
+- Database layout and isolation checks: [PD-02](README.md#resolved), Accepted
+- Pending: PD-28

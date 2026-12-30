@@ -49,7 +49,7 @@ Later modules may also use earlier modules directly. Earlier modules must not de
 
 ## Open Decisions
 
-PD-02, PD-07, PD-10 to PD-14, and PD-18 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-07, PD-10 to PD-14, and PD-18 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
 
 ## Related Documents
 

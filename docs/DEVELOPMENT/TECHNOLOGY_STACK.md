@@ -26,7 +26,7 @@ No option has been selected. Details are in the [pending decisions register](../
 
 | Area | Decision |
 |---|---|
-| Authentication provider or library | PD-01 |
+| Authentication provider or library | Not covered by [PD-01](../DECISIONS/README.md#resolved) |
 | Versions and package manager | PD-06 |
 | Test tools and continuous integration | PD-08 |
 | UI, validation, and chart libraries | PD-09 |
