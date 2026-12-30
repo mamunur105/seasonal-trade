@@ -22,6 +22,8 @@ Unanswered questions are in the [pending decisions register](../DECISIONS/README
 | ORG-12 | Organization Name is the only information required to create an Organization. All other information is optional and can be added later. |
 | ORG-13 | Organization Owners can edit their Organization's name. This does not change the Organization ID or affect existing Purchases, Sales, Inventory records, or Reports. |
 | ORG-14 | Business records relate to an Organization through its stable identifier, never its name. |
+| ORG-15 | An Organization invitation is valid for 7 days from the time it is sent. If it is not accepted in that time, it expires and its link cannot be used to join. |
+| ORG-16 | After an invitation expires, the Organization Owner can send a new invitation to the same User. |
 
 The invitation steps are in [Authentication and Authorization](AUTHENTICATION_AUTHORIZATION.md#organization-invitations).
 

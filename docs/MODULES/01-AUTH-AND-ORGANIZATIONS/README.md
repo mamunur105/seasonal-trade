@@ -15,7 +15,7 @@ Establish who the User is, which Organizations they can access, and what they ma
 - User registration and login, using an email Magic Link or email OTP
 - Organization creation, requiring only a name
 - Organization name editing by Owners
-- Organization membership by email invitation
+- Organization membership by email invitation, valid for 7 days
 - Multiple Organizations per User
 - Direct Permission Assignment
 - Organization-level tenant isolation
@@ -28,7 +28,7 @@ None. This is the first sub-project.
 
 ## Business Rules
 
-ORG-1 to ORG-14, AUT-1, AUT-2, and ACC-1 to ACC-6 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-1 to ORG-16, AUT-1, AUT-2, and ACC-1 to ACC-6 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 

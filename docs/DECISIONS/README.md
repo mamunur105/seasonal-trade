@@ -127,7 +127,10 @@ These rules were approved directly by the user and are not pending. The full wor
 | ORG-8 | Every Organization has an Owner. Ownership Transfer is not part of the approved scope | 2026-12-30 |
 | ORG-11, ORG-12 | Creating an Organization requires only a name, and the creator becomes its Owner | 2026-12-30 |
 | ORG-13, ORG-14 | Owners can edit the Organization name. Identifiers and existing records are unaffected | 2026-12-30 |
+| ORG-15, ORG-16 | Invitations are valid for 7 days, then expire. The Owner can send a new one | 2026-12-30 |
 | ACC-5 | Permission changes are logged with five approved fields | 2026-12-30 |
 | ORG-6 | A User can work in multiple Organizations simultaneously | 2026-12-30 |
 | ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
 | RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |
+
+**Label note:** the approval requests called Organization creation "PD-06" and invitation validity "PD-07". Those IDs already belong to other decisions in this register, which are still pending. The approved rules are therefore identified as ORG-11 and ORG-12 (creation), and ORG-15 and ORG-16 (invitation validity).

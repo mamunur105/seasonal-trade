@@ -26,6 +26,8 @@ This is the only way to join an existing Organization (ORG-9, [PD-05](../DECISIO
 
 There is no access before step 4 is complete (ORG-10). What the confirmation consists of is settled in the sub-project 01 design.
 
+An invitation is valid for 7 days from the time it is sent. After that its link cannot be used, and the Owner can send a new invitation (ORG-15, ORG-16). The period is fixed: there are no extensions, automatic reminders, or configurable periods.
+
 Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 
 ## Authorization Rules
