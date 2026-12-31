@@ -25,8 +25,14 @@ Use these terms consistently in documentation, code, and the interface.
 | Permission | A specific action a User is allowed to perform, assigned directly to that User. |
 | Storage | A warehouse, shop, or other physical location where an Organization holds stock. |
 | Product | An item an Organization trades. Can be held in multiple Storages. |
+| Base Unit | The one unit in which a Product's stock is held, such as kg or Piece. |
+| Bundle | An optional custom unit of a Product, defined by its Conversion Quantity. Active, or deactivated for new transactions. |
+| Conversion Quantity | How many Base Units one Bundle equals. |
+| Transaction Unit | The Base Unit or active Bundle selected on a Purchase or Sale line. Quantity and price both refer to it. |
 | Purchase | One buying transaction. Can contain multiple Products. |
-| Allocation | The distribution of purchased quantities across Storages. |
+| Allocation | The distribution of the full purchased quantity across Storages. |
+| Direct purchase-related cost | A cost of a specific Purchase, such as transport. Included in inventory cost. |
+| General business expense | An operating expense, such as rent or salaries. Not part of Product cost, but included in overall profit/loss. |
 | Sale | One selling transaction. Can contain multiple Products. |
 | Transfer | A recorded movement of stock between two Storages in one Organization. |
 | Inventory movement | One ledger entry that changes stock of a Product in a Storage. |

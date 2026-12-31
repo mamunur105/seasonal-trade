@@ -42,15 +42,21 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 
 | Area | Must verify | Rules |
 |---|---|---|
-| Ledger | Current stock always equals the total of recorded movements | INV-1, INV-3 |
-| Transfers | Source and destination both change, or neither does, and total stock is unchanged | STO-5 |
-| Purchases | Splitting stock across Storages does not change the total cost | PUR-3, PUR-4 |
+| Ledger | Current stock always equals the total of recorded movements, and cannot be edited directly | INV-1, INV-3, INV-5 |
+| Negative stock | A Sale beyond the available stock is rejected, and no operation leaves stock below zero | INV-6 |
+| Transfers | Source and destination both change, or neither does, immediately and in one step, and total stock is unchanged | STO-5, STO-6 |
+| Purchases | Splitting stock across Storages does not change the total cost, and a Purchase that is not fully allocated is rejected | PUR-3, PUR-4, PUR-15 |
+| Units | Totals use the selected unit, stock changes by the Base Unit quantity, and editing a Product's units leaves existing transactions unchanged | PRD-5 to PRD-8 |
+| Unit locks | A Base Unit with transactions and a used Conversion Quantity cannot be changed, and a deactivated Bundle is refused for new transactions but still shown in history | PRD-10 to PRD-12 |
+| Breakdown | 121 Pieces of the Supari example display as 1 Pone + 10 Hali/Gonda + 1 Piece | PRD-13 |
+| Opening stock | Opening stock entered with a new Product appears in the chosen Storage | PRD-14 |
+| Sale estimate | The estimate updates when the price changes, indicates profit or loss, and excludes general business expenses | SAL-3, SAL-4 |
 | Market prices | A new price leaves earlier records unchanged | MKT-3 |
-| Profit and loss | Each cost and expense is counted once | EXP-2, PNL-4 |
+| Profit and loss | Each cost and expense is counted once. Direct purchase-related costs are in inventory cost, and general business expenses are not | EXP-2, EXP-3, PNL-4, PUR-16 |
 | Concurrency | Simultaneous stock changes do not corrupt stock | INV-3 |
 | History | Reports remain correct and usable with five years of data | RPT-6 |
 
-Whether a transfer passes through an in-transit state is open (PD-20). If it does, total stock includes stock in transit.
+Expected cost and profit amounts cannot be tested until the costing method is approved (PD-21).
 
 ## Rules
 

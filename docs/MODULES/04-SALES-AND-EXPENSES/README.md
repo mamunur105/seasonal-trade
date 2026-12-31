@@ -14,6 +14,8 @@ Record what an Organization sells and spends, and calculate realized profit and 
 
 - Sales transactions
 - Multiple Products per Sale
+- Quantity and price entered in the Base Unit or any active Bundle of the Product
+- Current Product cost and immediate estimated profit or loss during Sale entry
 - Basic customer information
 - Sales history
 - Expense management
@@ -28,13 +30,16 @@ Record what an Organization sells and spends, and calculate realized profit and 
 
 ## Business Rules
 
-SAL-1, SAL-2, CUS-1 to CUS-3, EXP-1, EXP-2, PNL-1, PNL-2, PNL-4, PUR-11, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+SAL-1 to SAL-4, CUS-1 to CUS-3, EXP-1 to EXP-3, INV-6, PNL-1, PNL-2, PNL-4, PUR-11, PRD-5 to PRD-9, PRD-12, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
-- A Sale and its stock movements are recorded together.
+- A Sale and its stock movements are recorded together. A Sale is rejected if available stock is insufficient (INV-6).
+- The estimate shown during Sale entry excludes general business expenses, and its Product cost depends on the pending costing method (PD-21).
+- General business expenses are not added to Product cost, but count in overall profit/loss (EXP-3).
 - Customer details are limited to name, phone, address, and optional notes.
 - New Sale does not offer Product creation (PUR-11).
+- Each line preserves its entered values and the Conversion Quantity used (PRD-7). See [Products and Units](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#products-and-units).
 - Sales uses the tabs All Sales and Customers. Expenses uses the tabs All Expenses and Categories. See [Navigation](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#navigation-and-page-structure).
 - Each cost and expense affects profit once, including expenses already recorded with a Purchase.
 - Reported realized profit must be traceable to its Sales and costs.
@@ -43,10 +48,11 @@ SAL-1, SAL-2, CUS-1 to CUS-3, EXP-1, EXP-2, PNL-1, PNL-2, PNL-4, PUR-11, NAV-2, 
 
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
+- [ADR-005: Product units](../../DECISIONS/ADR-005-PRODUCT-UNITS.md)
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-25. Results from PD-17, PD-21, PD-24, and PD-26 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-39. Results from PD-21, PD-24, PD-26, PD-36, and PD-37 also apply.
 
 Local to this module:
 

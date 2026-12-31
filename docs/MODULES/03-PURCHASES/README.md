@@ -6,7 +6,7 @@ Record what an Organization buys, what it costs, and which Storages receive it.
 
 ## Scope
 
-**In scope:** Purchases, their costs and additional expenses, allocation to Storages, and history.
+**In scope:** Purchases, their direct purchase-related costs, allocation to Storages, and history.
 
 **Out of scope:** supplier management, sales, and general business expenses.
 
@@ -15,8 +15,9 @@ Record what an Organization buys, what it costs, and which Storages receive it.
 - Purchase transactions
 - Multiple Products per Purchase
 - Purchase cost tracking
-- Additional purchase expenses
-- Placement of the purchased quantity in one Storage by default, with an optional Split across Storages
+- Quantity and price entered in the Base Unit or any active Bundle of the Product
+- Direct purchase-related costs, included in inventory cost
+- Placement of the full purchased quantity in one Storage by default, with an optional Split across Storages
 - Adding a missing Product from the New Purchase product selector
 - Purchase history
 
@@ -27,30 +28,31 @@ Record what an Organization buys, what it costs, and which Storages receive it.
 
 ## Business Rules
 
-PUR-1 to PUR-14, EXP-1, EXP-2, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+PUR-1 to PUR-13, PUR-15, PUR-16, PRD-5 to PRD-9, PRD-12, EXP-1 to EXP-3, INV-5, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
 - Allocation distributes quantities. It never copies the Purchase or its costs.
-- Allocated quantity never exceeds purchased quantity.
+- Allocated quantity always equals purchased quantity (PUR-15).
+- Each line preserves its entered values and the Conversion Quantity used (PRD-7). See [Products and Units](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#products-and-units).
 - Adding a Product follows the [approved purchase flow](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#purchases). It creates the same Product record as [02](../02-PRODUCTS-AND-INVENTORY/README.md) and is subject to the same server-side permission and Organization checks.
-- Default placement in one Storage does not settle whether a Purchase can be partly allocated (PD-23).
 - A Purchase and its stock receipts are recorded consistently.
-- Additional purchase expenses recorded here must not be counted again as general expenses in [04](../04-SALES-AND-EXPENSES/README.md).
+- Direct purchase-related costs recorded here must not be counted again as general expenses in [04](../04-SALES-AND-EXPENSES/README.md).
 
 ## Related ADRs
 
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
+- [ADR-005: Product units](../../DECISIONS/ADR-005-PRODUCT-UNITS.md)
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-22, PD-23, PD-26, PD-32. Results from PD-16, PD-21, PD-24, and PD-33 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-22, PD-26, PD-32. Results from PD-21, PD-24, PD-33, PD-36, and PD-37 also apply.
 
 Local to this module:
 
-- Which kinds of additional purchase expense are needed, such as transport or labour?
-- Can expenses be added after stock from the Purchase has been sold?
+- Which direct purchase-related costs are needed besides transport?
+- Can direct purchase-related costs be added after stock from the Purchase has been sold?
 
 ## Implementation Status
 

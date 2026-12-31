@@ -12,7 +12,10 @@ Manage Products and Storages, and provide the inventory ledger that every stock 
 
 ## Features
 
-- Product management
+- Product management, including editing
+- One Base Unit per Product, with optional custom Bundles that can be deactivated
+- Automatic breakdown of quantities into Bundles
+- Opening stock entered while creating a Product
 - Multiple Storage locations
 - Product-wise and Storage-wise inventory
 - Inventory ledger
@@ -26,14 +29,16 @@ Manage Products and Storages, and provide the inventory ledger that every stock 
 
 ## Business Rules
 
-STO-1 to STO-5, INV-1 to INV-4, NAV-2, NAV-6, NAV-7, and NAV-12 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+PRD-1 to PRD-4, PRD-6, PRD-8 to PRD-14, STO-1 to STO-6, INV-1 to INV-6, NAV-2, NAV-6, NAV-7, and NAV-12 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
-- Stock changes only through ledger movements.
-- A transfer stays within one Organization, and its two sides are recorded together.
+- Stock changes only through ledger movements, is never edited directly, and never falls below zero.
+- A transfer stays within one Organization, and its two sides are recorded together and take effect immediately. There is no receiving step.
+- Base Units and used Conversion Quantities are locked as described in PRD-10 to PRD-12.
 - The ledger must support purchase receipts and sales, which arrive in later modules.
 - New movement types need approval.
+- The ledger holds Base Unit quantities only. See [Products and Units](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#products-and-units).
 - Products is a main navigation item. Stock uses the tabs Current Stock, Movements, and Storages. See [Navigation](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#navigation-and-page-structure).
 - Adjustments, losses, and transfers are merged into Movements as filters, with no loss of recorded detail.
 - Low-stock alerts are not approved (PD-35).
@@ -42,16 +47,20 @@ STO-1 to STO-5, INV-1 to INV-4, NAV-2, NAV-6, NAV-7, and NAV-12 in [Business Req
 
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
+- [ADR-005: Product units](../../DECISIONS/ADR-005-PRODUCT-UNITS.md)
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-16, PD-17, PD-18, PD-19, PD-20, PD-21, PD-24, PD-31, PD-35.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-18, PD-19, PD-21, PD-24, PD-31, PD-35, PD-36, PD-37, PD-38.
 
-PD-21 (costing method) must be settled here because it determines what the ledger stores.
+PD-21 (costing method, still pending) must be settled here because it determines what the ledger stores.
 
 Local to this module:
 
-- Are any product details needed beyond the name and unit that PUR-7 requires, and are categories or variants needed?
+- Are any product details needed beyond the name and units, and are categories or variants needed?
+- Can adjustments, transfers, and opening stock be entered in Bundles, or only in the Base Unit?
+- Do opening stock or a market price alone count as a transaction that locks the Base Unit (PRD-10)?
+- Can a deactivated Bundle be reactivated, and can its name be used again?
 - Must an adjustment include a reason?
 - What happens to a Product or Storage that is no longer used but has history?
 

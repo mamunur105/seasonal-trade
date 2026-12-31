@@ -13,6 +13,7 @@ This directory is the source of truth for what has been decided and what has not
 | [ADR-002](ADR-002-MULTI-TENANT-ARCHITECTURE.md) | Multi-tenant architecture | Accepted | 2026-12-30 |
 | [ADR-003](ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md) | Direct Permission Assignment | Accepted | 2026-12-30 |
 | [ADR-004](ADR-004-AUTHENTICATION-STRATEGY.md) | Authentication strategy | Accepted | 2026-12-31 |
+| [ADR-005](ADR-005-PRODUCT-UNITS.md) | Product units and historical conversion | Accepted | 2026-12-31 |
 
 ## ADR Statuses
 
@@ -76,15 +77,13 @@ Every open question has one ID here. Other documents link to the ID instead of r
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-16 | Units of measure and the supported unit list, unit conversion, quantity precision, and whether a Product's unit can change after it has transactions | Sub-project 02 design |
-| PD-17 | Whether stock may go below zero | Sub-project 02 design |
 | PD-18 | How current stock is derived: summed on read, or a maintained balance reconciled to the ledger | Sub-project 02 design |
-| PD-19 | Opening stock entry, and any movement types beyond the confirmed list | Sub-project 02 design |
-| PD-20 | Transfer process: completed in one step, or dispatched and received separately | Sub-project 02 design |
+| PD-19 | How opening stock is recorded in the ledger, whether it can be entered after a Product is created, and any movement types beyond the confirmed list. Entry during Product creation is approved (PRD-14) | Sub-project 02 design |
+| PD-38 | How opening stock is valued. Only its Storage and quantity are approved | Sub-project 02 design |
 | PD-31 | Whether transfers can carry costs, and how those affect inventory value | Sub-project 02 design |
 | PD-35 | Whether low-stock alerts are needed, including thresholds, badges, and dashboard indicators. Not approved | Sub-project 02 design |
-| PD-22 | How additional purchase expenses are divided across the products in a Purchase | Sub-project 03 design |
-| PD-23 | Whether a Purchase must be fully allocated at once, or can be received in parts | Sub-project 03 design |
+| PD-36 | Quantity and Conversion Quantity precision and rounding. Changing a Base Unit in use is settled by PRD-10 | Sub-project 02 design |
+| PD-22 | How direct purchase-related costs are divided across the products in a Purchase | Sub-project 03 design |
 | PD-32 | Whether a Purchase records a supplier name as plain text. A supplier module is out of scope | Sub-project 03 design |
 
 ### Money, Sales, and Profit
@@ -92,11 +91,12 @@ Every open question has one ID here. Other documents link to the ID instead of r
 | ID | Decision needed | Needed by |
 |---|---|---|
 | PD-15 | Currency and time zone rules: one per Organization or more, and rounding | Sub-project 01 design |
-| PD-21 | Inventory costing method, such as FIFO, weighted average, or per-lot | Sub-project 02 design |
+| PD-21 | Product costing method. **Pending:** Weighted Average Cost and FIFO are under consideration, and neither is approved | Sub-project 02 design |
 | PD-24 | How posted transactions are corrected, cancelled, or returned | Sub-project 02 design |
-| PD-25 | Which expenses count in profit and loss, and whether any are allocated to products or Storages | Sub-project 04 design |
+| PD-39 | Whether general business expenses are ever attributed to a Storage. They are not added to Product cost (EXP-3) | Sub-project 04 design |
 | PD-26 | Whether payments and outstanding balances are tracked for purchases and sales. Not requested so far | Sub-project 03 design |
-| PD-27 | Market price definition: per Organization or per Storage, and how missing or old prices are handled | Sub-project 05 design |
+| PD-27 | Market price definition: per Organization or per Storage, which unit a price refers to, and how missing or old prices are handled | Sub-project 05 design |
+| PD-37 | Whether a Product can have default purchase or selling prices. Not approved. The price is entered for each transaction | Sub-project 02 design |
 
 PD-21 is listed early on purpose. Costing determines what the inventory ledger and purchase records must store, although profit is not calculated until sub-project 04.
 
@@ -120,11 +120,16 @@ PD-21 is listed early on purpose. Costing determines what the inventory ledger a
 |---|---|---|---|---|
 | PD-01 | Accepted | 2026-12-30 | Passwordless email sign-in, supporting both Magic Link and OTP. No password-based login. See [Authentication Methods](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authentication-methods) | None. The library and session strategy were approved on 2026-12-31 ([D1](#follow-up-approvals)) |
 | PD-02 | Accepted | 2026-12-30 | One shared PostgreSQL database, `organization_id` on Organization-owned records, and server-side membership and permission checks. See [Multi-Tenant Architecture](../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md#database-layout) | None |
-| PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The permission list, definitions, and naming convention (PD-33). Who may grant permissions was approved on 2026-12-31 ([D2](#follow-up-approvals)) |
+| PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, permission bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The permission list, definitions, and naming convention (PD-33). Who may grant permissions was approved on 2026-12-31 ([D2](#follow-up-approvals)) |
 | PD-04 | Accepted | 2026-12-30 | The creator becomes the Owner, every Organization has an Owner, and there is no Ownership Transfer. See [Owner Protection](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#owner-protection-and-escalation) | None. No other way to become an Owner is approved |
 | PD-05 | Accepted | 2026-12-30 | Users join by email invitation from an Owner, with acceptance and confirmation before access. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) | Departure audit details (PD-34). The rest of the membership lifecycle was approved on 2026-12-31 ([D3](#follow-up-approvals)) |
 | PD-06 | Accepted | 2026-12-30 | Latest stable Next.js, TypeScript, PostgreSQL, and Prisma, and the latest LTS release of Node.js, with pnpm as the package manager. Exact version numbers are set at project setup. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#versions-and-package-manager) | None |
 | PD-07 | Accepted | 2026-12-30 | Route Handlers are the only API interface. Server Actions are not used. See [API Interface](../DEVELOPMENT/SYSTEM_ARCHITECTURE.md#api-interface) | None |
+| PD-16 | Accepted | 2026-12-31 | One Base Unit per Product, optional custom Bundles (first called Additional Units) with a Conversion Quantity, transactions in any configured unit, inventory in the Base Unit, and preserved historical conversions. No fixed unit list. See [ADR-005](ADR-005-PRODUCT-UNITS.md) | Precision and rounding (PD-36) |
+| PD-17 | Accepted | 2026-12-31 | Negative stock is not allowed, and a Sale is rejected if available stock is insufficient. See INV-6 in [Inventory Ledger](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#inventory-ledger) | None |
+| PD-20 | Accepted | 2026-12-31 | A transfer is completed in one step, with no receiving step. See STO-6 in [Storage](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#storage) | Transfer costs (PD-31) |
+| PD-23 | Accepted | 2026-12-31 | The full purchased quantity must be allocated to one or more Storages. See PUR-15 in [Purchases](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#purchases) | None |
+| PD-25 | Accepted | 2026-12-31 | Direct purchase-related costs are part of inventory cost. General business expenses stay separate from Product cost and count in overall profit/loss. See EXP-3 in [Expenses](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#expenses) | Dividing direct costs across products (PD-22), and attributing expenses to a Storage (PD-39) |
 | PD-14 | Accepted | 2026-12-30 | Resend is the email provider for Magic Link, OTP, and Organization invitations. SMS is out of scope. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#email) | None |
 
 ### Follow-up Approvals
@@ -155,8 +160,18 @@ These rules were approved directly by the user and are not pending. The full wor
 | ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
 | RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |
 | NAV-1 to NAV-12 | Simplified navigation without submenus, page-level tabs, Products as a main item, and merged pages. No approved functionality is removed | 2026-12-31 |
-| PUR-7 to PUR-11 | A Product can be added from the New Purchase product selector, with only a name and unit, without losing purchase data. Not available in New Sale | 2026-12-31 |
+| PUR-7 to PUR-11 | A Product can be added from the New Purchase product selector, with only a name and Base Unit required, without losing purchase data. Not available in New Sale | 2026-12-31 |
 | PUR-12, PUR-13 | A Purchase goes to one Storage by default, with an optional Split. Costs are never duplicated | 2026-12-31 |
-| PUR-14 | The purchase form shows the Product's unit, with no conversion or unit-based calculation. PD-16 stays open | 2026-12-31 |
+| PUR-14 | Withdrawn on 2026-12-31, the day it was approved, when unit conversion was approved. Replaced by PRD-5 to PRD-7 | 2026-12-31 |
+| PRD-1 to PRD-4 | A Product has one Base Unit and optional custom Bundles, each defined by its Conversion Quantity | 2026-12-31 |
+| PRD-5 | Purchase and Sale quantity and price both refer to the selected Transaction Unit | 2026-12-31 |
+| PRD-6 to PRD-9 | Inventory is held in the Base Unit, historical conversions are preserved, and different Base Units are never added together | 2026-12-31 |
+| PRD-10 to PRD-12 | A Base Unit with transactions and a used Conversion Quantity cannot be changed. Used Bundles can be deactivated, and history is unaffected | 2026-12-31 |
+| PRD-13, PRD-14 | Quantities are broken down into Bundles automatically, and opening stock can be entered while creating a Product | 2026-12-31 |
+| STO-6 | Transfers take effect immediately in both Storages, with no receiving step | 2026-12-31 |
+| INV-5, INV-6 | Stock changes only through movements, and negative stock is not allowed | 2026-12-31 |
+| PUR-15, PUR-16 | A Purchase is fully allocated, and its direct costs are included in inventory cost | 2026-12-31 |
+| SAL-3, SAL-4 | Sale entry shows the current Product cost and an immediate estimated profit or loss | 2026-12-31 |
+| EXP-3 | General business expenses are separate from Product cost and count in overall profit/loss | 2026-12-31 |
 
 **Label note:** the approval requests called Organization creation "PD-06" and invitation validity "PD-07". Those IDs belong to other decisions in this register: versions (PD-06) and the server interface (PD-07). The approved rules are therefore identified as ORG-11 and ORG-12 (creation), and ORG-15 and ORG-16 (invitation validity).

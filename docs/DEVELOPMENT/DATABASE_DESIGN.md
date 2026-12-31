@@ -36,6 +36,12 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 | Stock is identified by Product and Storage together. | STO-4 |
 | Each movement references the transaction that caused it. | INV-4 |
 | Allocation holds quantities without repeating the Purchase cost. | PUR-3, PUR-4 |
+| Each Product has one Base Unit and any number of Bundles, each with a Conversion Quantity and an active or deactivated status. | PRD-1 to PRD-3, PRD-12 |
+| A Base Unit cannot change once the Product has a transaction, and a Conversion Quantity cannot change once the Bundle has been used. | PRD-10, PRD-11 |
+| Inventory movements hold Base Unit quantities. | PRD-6 |
+| Stock is never edited directly and never falls below zero. | INV-5, INV-6 |
+| The allocations of a Purchase line add up to its full quantity. | PUR-15 |
+| Each Purchase and Sale line stores the entered values, the Conversion Quantity used, and the Base Unit quantity. | PRD-7, PRD-8 |
 | A new market price is a new record. | MKT-3 |
 | Each permission change leaves an audit record with the approved fields only. | ACC-5 |
 | A pending invitation holds the permissions selected by the Owner. | ORG-17 |
@@ -47,7 +53,7 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 
 To be confirmed in the sub-project 01 design:
 
-1. Store money and quantities in exact numeric types, never floating point. Precision depends on PD-15 and PD-16.
+1. Store money and quantities in exact numeric types, never floating point. Precision depends on PD-15 and PD-36.
 2. Store timestamps in UTC and convert for display. Keep the business date separate from the record creation time.
 3. Enforce integrity with database constraints as well as application validation.
 4. Run each multi-step business operation in one database transaction. Design explicitly for concurrent stock changes, including retries after write conflicts.
@@ -57,4 +63,4 @@ To be confirmed in the sub-project 01 design:
 
 ## Open Decisions
 
-PD-15 to PD-24, PD-28, PD-31, and PD-34 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-15, PD-18, PD-19, PD-21, PD-22, PD-24, PD-28, PD-31, PD-34, and PD-36 to PD-39 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).

@@ -34,7 +34,7 @@ MKT-1 to MKT-4, PNL-1 to PNL-4, and NAV-2 in [Business Requirements](../../DEVEL
 
 - A new price never overwrites an earlier one.
 - Unrealized profit/loss is always presented as an estimate, separate from realized profit/loss.
-- Both calculations use the same costing method.
+- Both calculations use the same costing method, which is not approved yet (PD-21).
 - Price history is retained for at least five years.
 
 ## Related ADRs
@@ -44,7 +44,7 @@ MKT-1 to MKT-4, PNL-1 to PNL-4, and NAV-2 in [Business Requirements](../../DEVEL
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-27. Results from PD-15, PD-16, PD-21, and PD-25 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-27. Results from PD-15, PD-21, PD-36, and PD-38 also apply.
 
 Local to this module:
 

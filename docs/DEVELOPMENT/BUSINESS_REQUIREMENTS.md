@@ -59,6 +59,50 @@ Open: PD-34.
 
 Open: PD-33.
 
+## Products and Units
+
+| ID | Rule |
+|---|---|
+| PRD-1 | A Product can be created and edited. It has a name and exactly one Base Unit. |
+| PRD-2 | A Product can have any number of Bundles, or none. The Base Unit and Bundles are configured on each Product, and their names are entered by the User. There is no fixed or global unit list and no separate unit management. |
+| PRD-3 | Each Bundle has a name and a Conversion Quantity, which is how many Base Units it equals. Every Bundle converts to the same Base Unit of its Product. |
+| PRD-4 | Units convert only through a Conversion Quantity defined on the Product. There is no automatic conversion between unrelated measurement types, such as kg and Piece. |
+| PRD-5 | A Purchase or Sale line uses the Base Unit or any active Bundle of the Product as its Transaction Unit. The quantity and the price both refer to that unit, and the total is quantity × price. Users never have to calculate or enter the Base Unit equivalent. |
+| PRD-6 | Inventory is always held in the Product's Base Unit. Base Unit quantity is transaction quantity × Conversion Quantity. |
+| PRD-7 | Each Purchase and Sale line preserves the entered quantity, the Transaction Unit, the entered unit price, the total amount, the Conversion Quantity used at that time, and the resulting Base Unit quantity. |
+| PRD-8 | Changing a Product's units never changes existing transaction quantities, prices, totals, or financial results. |
+| PRD-9 | Quantities in different Base Units are never added together. |
+| PRD-10 | Once a Product has any transaction, its Base Unit cannot be changed. |
+| PRD-11 | Once a Bundle has been used in a transaction, its Conversion Quantity cannot be changed. A different conversion requires a new Bundle. |
+| PRD-12 | A previously used Bundle can be deactivated. A deactivated Bundle cannot be selected for new transactions, and historical transactions continue to show the original Bundle and conversion. |
+| PRD-13 | The system automatically breaks a Base Unit quantity down into the Product's Bundles for display. Users never create a separate Bundle for each combination. |
+| PRD-14 | Opening stock can be entered while creating a Product by specifying the Storage and the opening quantity. |
+
+Example for a Product named Eggs. These units belong to that Product only and are not a standard list:
+
+| Unit | Conversion Quantity |
+|---|---:|
+| Piece (Base Unit) | 1 |
+| Hali | 4 |
+| Dozen | 12 |
+| Pone | 80 |
+| Kaun | 1280 |
+
+| Entered | Total | Base Unit quantity | Equivalent price per Piece |
+|---|---:|---:|---:|
+| 1 Pone at ৳120 per Pone | ৳120 | 80 Pieces | ৳1.50 |
+| 2 Dozen at ৳150 per Dozen | ৳300 | 24 Pieces | ৳12.50 |
+
+With 160 Pieces in stock, selling 1 Pone leaves 80 Pieces. The currency shown is an example only (PD-15).
+
+Example of the automatic breakdown (PRD-13) for a Product named Supari, with the Base Unit Piece and the Bundles Hali/Gonda (4), Pone (80), and Kon (1280). These are also examples, not predefined units:
+
+| Stock in the Base Unit | Displayed breakdown |
+|---:|---|
+| 121 Pieces | 1 Pone + 10 Hali/Gonda + 1 Piece |
+
+Open: PD-19, PD-36, PD-37, PD-38.
+
 ## Storage
 
 | ID | Rule |
@@ -68,8 +112,9 @@ Open: PD-33.
 | STO-3 | A Product can exist in multiple Storages. |
 | STO-4 | Stock is tracked separately for each Product in each Storage. |
 | STO-5 | Every transfer between Storages is recorded with its source, destination, quantity, date, and transaction history. |
+| STO-6 | A transfer is completed in one step. Stock decreases in the source Storage and increases in the destination Storage immediately. There is no separate receiving step. |
 
-Open: PD-20, PD-31.
+Open: PD-31.
 
 ## Inventory Ledger
 
@@ -79,8 +124,10 @@ Open: PD-20, PD-31.
 | INV-2 | Confirmed movement types are purchase receipt, transfer out, transfer in, sale, and stock adjustment. Any other type needs approval. |
 | INV-3 | Current stock is derived consistently from recorded movements. |
 | INV-4 | Movement history is preserved and traceable to the transaction that caused it. |
+| INV-5 | Stock is never edited directly. It changes only through movements, such as purchases, sales, transfers, and adjustments or losses, and the balance is calculated from them. |
+| INV-6 | Negative stock is not allowed. A Sale is rejected if the available stock is insufficient. |
 
-Open: PD-16 to PD-19, PD-24.
+Open: PD-18, PD-19, PD-24, PD-36, PD-38.
 
 ## Purchases
 
@@ -92,30 +139,33 @@ Open: PD-16 to PD-19, PD-24.
 | PUR-4 | Purchase costs are recorded once and linked to the relevant Purchase. |
 | PUR-5 | Allocation and later stock movements are traceable. |
 | PUR-6 | Purchase history is preserved. |
-| PUR-7 | The product selector in New Purchase provides an explicit **Add New Product** action. It opens a small form that requires only the Product name and unit. |
+| PUR-7 | The product selector in New Purchase provides an explicit **Add New Product** action. It opens a small form that requires only the Product name and Base Unit. Bundles are optional. |
 | PUR-8 | After the new Product is saved, it is selected automatically in the open purchase form, and focus returns to the quantity field. |
 | PUR-9 | If the entered Product name already exists in the Organization, the existing Product is offered for selection instead of creating a duplicate. |
 | PUR-10 | Cancelling Product creation preserves all purchase data already entered. |
 | PUR-11 | New Sale does not offer Product creation. |
 | PUR-12 | By default, the purchased quantity is placed in one selected Storage. If the Organization has only one Storage, it is selected automatically. |
 | PUR-13 | An optional **Split** action distributes the quantity across multiple Storages. PUR-3 and PUR-4 still apply, so costs are never duplicated. |
-| PUR-14 | The purchase form shows the Product's selected unit where appropriate. It performs no unit conversion or unit-based calculation, because no such rule is approved (PD-16). |
+| PUR-14 | **Withdrawn on 2026-12-31.** It excluded unit conversion while units were undecided. Replaced by PRD-5 to PRD-7. |
+| PUR-15 | The full purchased quantity must be allocated to one or more Storages. Partial or unallocated quantities are not allowed. |
+| PUR-16 | Direct purchase-related costs, such as transport, are included in the inventory cost of the purchased Products. |
 
 ```mermaid
 flowchart TD
     A[New Purchase: choose a Product] --> B{Product listed?}
     B -->|Yes| Q[Enter quantity]
-    B -->|No| C[Add New Product: name and unit]
+    B -->|No| C[Add New Product: name and Base Unit]
     C -->|Cancel| A
     C -->|Save| D{Name already exists?}
     D -->|No| E[New Product selected]
     D -->|Yes| F[Offer the existing Product]
     E --> Q
     F -->|Selected| Q
-    Q --> G[One Storage by default, or Split]
+    Q --> U[Choose the unit and enter the price per unit]
+    U --> G[Full quantity to one Storage by default, or Split]
 ```
 
-Open: PD-16, PD-22, PD-23, PD-26, PD-32, PD-33.
+Open: PD-21, PD-22, PD-26, PD-32, PD-33, PD-36.
 
 ## Sales
 
@@ -123,8 +173,10 @@ Open: PD-16, PD-22, PD-23, PD-26, PD-32, PD-33.
 |---|---|
 | SAL-1 | One Sale can contain multiple Products. |
 | SAL-2 | Sales history is preserved. |
+| SAL-3 | Sale entry displays the current cost of the selected Product. |
+| SAL-4 | When the sale price is entered or changed, the estimated profit or loss is calculated from the applicable Product cost and shown immediately, clearly indicated as a profit or a loss. General business expenses are not part of this estimate. |
 
-Open: PD-24, PD-26.
+Open: PD-21 (how the Product cost in SAL-3 and SAL-4 is calculated), PD-24, PD-26.
 
 ## Customers
 
@@ -142,8 +194,9 @@ A supplier management module is not required.
 |---|---|
 | EXP-1 | All relevant expenses and costs are accounted for. |
 | EXP-2 | No expense or cost is counted twice. |
+| EXP-3 | General business expenses, such as rent, salaries, electricity, and other operating expenses, are kept separate from Product cost and are included in overall profit/loss. An expense is not added to Product cost unless it is a direct purchase-related cost (PUR-16). |
 
-Open: PD-22, PD-25.
+Open: PD-22, PD-39.
 
 ## Market Prices
 
@@ -165,7 +218,7 @@ Open: PD-27.
 | PNL-3 | Unrealized profit/loss is an estimate for unsold stock, using the latest available market price. |
 | PNL-4 | Applicable purchase costs and expenses are included without double-counting. |
 
-Open: PD-21, PD-25, PD-27. No profit formula is approved until PD-21 and PD-25 are resolved.
+Open: PD-21, PD-27. The costing method is not approved, so no profit formula is approved until PD-21 is resolved.
 
 ## Reporting and History
 

@@ -35,7 +35,7 @@ All earlier modules:
 
 ## Business Rules
 
-ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, EXP-3, PRD-8, PRD-9, PRD-12, PRD-13, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
@@ -53,7 +53,7 @@ ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, NAV-2, and NAV-8 in [Business Requi
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-29, and PD-09 for charts. PD-11 and PD-12 apply only if measured performance requires them. Results from PD-28 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-29, and PD-09 for charts. PD-11 and PD-12 apply only if measured performance requires them. Results from PD-21, PD-28, and PD-39 also apply.
 
 Local to this module:
 
