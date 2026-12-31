@@ -53,3 +53,5 @@ The approved requirements stated this model directly. These alternatives are rec
 - Ownership Transfer: not part of the approved scope (ORG-8 in [Business Requirements](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#organizations))
 - Permission scope: [PD-03](README.md#resolved), Accepted. Organization level only, with no Storage-level permissions
 - Ownership: [PD-04](README.md#resolved), Accepted
+- Permission management by the Owner only, and the membership lifecycle: [D2 and D3](README.md#follow-up-approvals), Approved
+- Pending: PD-33 (permission list, definitions, and naming convention)

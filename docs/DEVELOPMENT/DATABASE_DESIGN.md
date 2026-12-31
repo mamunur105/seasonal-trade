@@ -38,6 +38,10 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 | Allocation holds quantities without repeating the Purchase cost. | PUR-3, PUR-4 |
 | A new market price is a new record. | MKT-3 |
 | Each permission change leaves an audit record with the approved fields only. | ACC-5 |
+| A pending invitation holds the permissions selected by the Owner. | ORG-17 |
+| A member's departure leaves an audit record. Its fields are open (PD-34). | ORG-23 |
+| Historical records remain intact after a member leaves. | ORG-24 |
+| Sessions are stored in the database. | [ADR-004](../DECISIONS/ADR-004-AUTHENTICATION-STRATEGY.md) |
 
 ## Proposed Design Rules
 
@@ -53,4 +57,4 @@ To be confirmed in the sub-project 01 design:
 
 ## Open Decisions
 
-PD-15 to PD-24, PD-28, and PD-31 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-15 to PD-24, PD-28, PD-31, and PD-34 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).

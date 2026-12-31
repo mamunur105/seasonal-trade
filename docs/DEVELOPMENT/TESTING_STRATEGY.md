@@ -32,6 +32,8 @@ For each protected operation, test:
 - A member with the correct permission
 - An Owner
 
+Permission management is reserved for the Owner (ACC-7), so test that every non-Owner member is refused.
+
 Also test attempts at self-escalation, attempts to reduce an Owner's access, and the audit record for each permission change.
 
 ## Business Rule Tests

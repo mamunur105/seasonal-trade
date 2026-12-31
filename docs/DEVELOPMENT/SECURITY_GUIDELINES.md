@@ -22,7 +22,7 @@ These guidelines apply to every module. Access rules are in [Authentication and 
 
 1. Use the selected authentication solution's supported session handling. Do not write custom cryptography.
 2. Protect state-changing requests against cross-site request forgery.
-3. Rate-limit sign-in and other sensitive or expensive operations. The mechanism depends on PD-01 and PD-11.
+3. Rate-limit sign-in and other sensitive or expensive operations. The mechanism is open and may depend on PD-11.
 
 ## Errors and Logs
 

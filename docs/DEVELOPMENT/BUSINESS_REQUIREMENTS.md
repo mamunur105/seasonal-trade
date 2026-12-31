@@ -24,8 +24,18 @@ Unanswered questions are in the [pending decisions register](../DECISIONS/README
 | ORG-14 | Business records relate to an Organization through its stable identifier, never its name. |
 | ORG-15 | An Organization invitation is valid for 7 days from the time it is sent. If it is not accepted in that time, it expires and its link cannot be used to join. |
 | ORG-16 | After an invitation expires, the Organization Owner can send a new invitation to the same User. |
+| ORG-17 | The Organization Owner selects the invited User's permissions when sending the invitation. |
+| ORG-18 | To become a member, the invited User must sign in with the email address associated with the invitation and explicitly press Join. This is the confirmation required by ORG-10. |
+| ORG-19 | The Organization Owner can cancel a pending invitation. |
+| ORG-20 | The Organization Owner can remove existing members. |
+| ORG-21 | A member can voluntarily leave an Organization. The Owner cannot leave their own Organization. |
+| ORG-22 | When a member leaves an Organization, all their permissions in it are revoked. |
+| ORG-23 | A member's departure is recorded in the audit log. |
+| ORG-24 | Historical transactions and records remain intact after a member leaves. |
 
 The invitation steps are in [Authentication and Authorization](AUTHENTICATION_AUTHORIZATION.md#organization-invitations).
+
+Open: PD-34.
 
 ## Authentication
 
@@ -44,6 +54,10 @@ The invitation steps are in [Authentication and Authorization](AUTHENTICATION_AU
 | ACC-4 | Owners retain full access to their Organizations, and ownership is protected. |
 | ACC-5 | Every permission added or revoked is recorded in an audit log, limited to the [approved fields](AUTHENTICATION_AUTHORIZATION.md#audit). |
 | ACC-6 | Unauthorized Users cannot escalate permissions. |
+| ACC-7 | Only the Organization Owner can grant, change, or revoke member permissions. |
+| ACC-8 | Non-Owner members cannot manage or delegate permissions. Permission delegation is not allowed. |
+
+Open: PD-33.
 
 ## Storage
 

@@ -12,15 +12,17 @@ Establish who the User is, which Organizations they can access, and what they ma
 
 ## Features
 
-- User registration and login, using an email Magic Link or email OTP
+- User registration and login, using an email Magic Link or email OTP, with Better Auth and database sessions
 - Organization creation, requiring only a name
 - Organization name editing by Owners
-- Organization membership by email invitation, valid for 7 days
+- Organization membership by email invitation, valid for 7 days, with permissions selected by the Owner
+- Invitation cancellation and member removal by the Owner
+- Voluntary departure by members
 - Multiple Organizations per User
 - Direct Permission Assignment
 - Organization-level tenant isolation
 - Owner protection
-- Permission change audit log
+- Audit log of permission changes and member departures
 
 ## Dependencies
 
@@ -28,7 +30,7 @@ None. This is the first sub-project.
 
 ## Business Rules
 
-ORG-1 to ORG-16, AUT-1, AUT-2, and ACC-1 to ACC-6 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-1 to ORG-24, AUT-1, AUT-2, and ACC-1 to ACC-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
@@ -37,7 +39,9 @@ ORG-1 to ORG-16, AUT-1, AUT-2, and ACC-1 to ACC-6 in [Business Requirements](../
 - A User can work in multiple Organizations simultaneously. Do not restrict them to one active Organization at a time.
 - "Owner" is a protected relationship, not a role.
 - Permissions are scoped to the Organization only.
-- The audit log records only the approved fields.
+- Only the Owner manages permissions. Delegation is not allowed.
+- The Owner cannot leave their own Organization.
+- Permission change entries in the audit log record only the approved fields.
 
 See [Authentication and Authorization](../../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md) and [Multi-Tenant Architecture](../../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md).
 
@@ -46,15 +50,14 @@ See [Authentication and Authorization](../../DEVELOPMENT/AUTHENTICATION_AUTHORIZ
 - [ADR-001: Technology stack](../../DECISIONS/ADR-001-TECHNOLOGY-STACK.md)
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
+- [ADR-004: Authentication strategy](../../DECISIONS/ADR-004-AUTHENTICATION-STRATEGY.md)
 
 ## Open Questions
 
 From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register):
 
-- **Before design is complete:** PD-15, PD-28, PD-30
+- **Before design is complete:** PD-15, PD-28, PD-30, PD-33, PD-34
 - **Before implementation:** PD-08, PD-09
-
-Also needed before design is complete: the points that PD-01, PD-03, and PD-05 [do not cover](../../DECISIONS/README.md#resolved).
 
 ## Implementation Status
 

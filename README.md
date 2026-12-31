@@ -23,7 +23,7 @@ A multi-tenant SaaS platform for businesses that trade seasonal products. It rec
 | Database | PostgreSQL |
 | ORM | Prisma |
 
-The authentication provider, hosting, and other technologies are undecided. See [Technology Stack](docs/DEVELOPMENT/TECHNOLOGY_STACK.md).
+Authentication uses Better Auth with database sessions. Hosting and other technologies are undecided. See [Technology Stack](docs/DEVELOPMENT/TECHNOLOGY_STACK.md).
 
 ## High-Level Architecture
 

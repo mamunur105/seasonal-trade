@@ -12,6 +12,7 @@ This directory is the source of truth for what has been decided and what has not
 | [ADR-001](ADR-001-TECHNOLOGY-STACK.md) | Technology stack | Accepted | 2026-12-30 |
 | [ADR-002](ADR-002-MULTI-TENANT-ARCHITECTURE.md) | Multi-tenant architecture | Accepted | 2026-12-30 |
 | [ADR-003](ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md) | Direct Permission Assignment | Accepted | 2026-12-30 |
+| [ADR-004](ADR-004-AUTHENTICATION-STRATEGY.md) | Authentication strategy | Accepted | 2026-12-31 |
 
 ## ADR Statuses
 
@@ -64,6 +65,13 @@ Every open question has one ID here. Other documents link to the ID instead of r
 | PD-12 | Background jobs or queues | When a feature needs them |
 | PD-13 | File or object storage | When a feature needs it |
 
+### Access and Membership
+
+| ID | Decision needed | Needed by |
+|---|---|---|
+| PD-33 | The permission list, permission definitions, and naming convention. Who manages permissions is already approved (ACC-7, ACC-8) | Sub-project 01 design |
+| PD-34 | Which fields a member departure entry in the audit log contains, and whether removal by the Owner is recorded and handled the same way as leaving voluntarily | Sub-project 01 design |
+
 ### Inventory and Purchasing
 
 | ID | Decision needed | Needed by |
@@ -109,14 +117,24 @@ PD-21 is listed early on purpose. Costing determines what the inventory ledger a
 
 | ID | Status | Date | Decision | Not covered, still open |
 |---|---|---|---|---|
-| PD-01 | Accepted | 2026-12-30 | Passwordless email sign-in, supporting both Magic Link and OTP. No password-based login. See [Authentication Methods](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authentication-methods) | Provider or library, and session strategy |
+| PD-01 | Accepted | 2026-12-30 | Passwordless email sign-in, supporting both Magic Link and OTP. No password-based login. See [Authentication Methods](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authentication-methods) | None. The library and session strategy were approved on 2026-12-31 ([D1](#follow-up-approvals)) |
 | PD-02 | Accepted | 2026-12-30 | One shared PostgreSQL database, `organization_id` on Organization-owned records, and server-side membership and permission checks. See [Multi-Tenant Architecture](../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md#database-layout) | None |
-| PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The list of permissions, and whether a non-Owner may grant them |
+| PD-03 | Accepted | 2026-12-30 | Permissions assigned directly to Users at Organization level. No roles, bundles, or Storage-level permissions. See [Authorization Rules](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#authorization-rules) | The permission list, definitions, and naming convention (PD-33). Who may grant permissions was approved on 2026-12-31 ([D2](#follow-up-approvals)) |
 | PD-04 | Accepted | 2026-12-30 | The creator becomes the Owner, every Organization has an Owner, and there is no Ownership Transfer. See [Owner Protection](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#owner-protection-and-escalation) | None. No other way to become an Owner is approved |
-| PD-05 | Accepted | 2026-12-30 | Users join by email invitation from an Owner, with acceptance and confirmation before access. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) | What the confirmation consists of, how a User leaves, and what happens to their permissions |
+| PD-05 | Accepted | 2026-12-30 | Users join by email invitation from an Owner, with acceptance and confirmation before access. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) | Departure audit details (PD-34). The rest of the membership lifecycle was approved on 2026-12-31 ([D3](#follow-up-approvals)) |
 | PD-06 | Accepted | 2026-12-30 | Latest stable Next.js, TypeScript, PostgreSQL, and Prisma, and the latest LTS release of Node.js, with pnpm as the package manager. Exact version numbers are set at project setup. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#versions-and-package-manager) | None |
 | PD-07 | Accepted | 2026-12-30 | Route Handlers are the only API interface. Server Actions are not used. See [API Interface](../DEVELOPMENT/SYSTEM_ARCHITECTURE.md#api-interface) | None |
 | PD-14 | Accepted | 2026-12-30 | Resend is the email provider for Magic Link, OTP, and Organization invitations. SMS is out of scope. See [Technology Stack](../DEVELOPMENT/TECHNOLOGY_STACK.md#email) | None |
+
+### Follow-up Approvals
+
+These approvals settle points that PD-01, PD-03, and PD-05 left open. D1 to D3 are the labels used in the approval request.
+
+| Label | Completes | Status | Date | Decision | Still open |
+|---|---|---|---|---|---|
+| D1 | PD-01 | Approved | 2026-12-31 | Better Auth with database sessions, supporting Magic Link and Email OTP. No passwords. See [ADR-004](ADR-004-AUTHENTICATION-STRATEGY.md) | None |
+| D2 | PD-03 | Approved | 2026-12-31 | Only the Organization Owner can grant, change, or revoke permissions. Delegation is not allowed. See [Permission Management](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#permission-management) | PD-33 |
+| D3 | PD-05 | Approved | 2026-12-31 | Permissions selected at invitation, joining by explicit confirmation, invitation cancellation, member removal, and voluntary departure. See [Organization Invitations](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#organization-invitations) and [Leaving an Organization](../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md#leaving-an-organization) | PD-34 |
 
 ## Approved Business Rules
 
@@ -128,7 +146,10 @@ These rules were approved directly by the user and are not pending. The full wor
 | ORG-11, ORG-12 | Creating an Organization requires only a name, and the creator becomes its Owner | 2026-12-30 |
 | ORG-13, ORG-14 | Owners can edit the Organization name. Identifiers and existing records are unaffected | 2026-12-30 |
 | ORG-15, ORG-16 | Invitations are valid for 7 days, then expire. The Owner can send a new one | 2026-12-30 |
+| ORG-17 to ORG-19 | The Owner selects permissions when inviting, the invitee signs in with the invited email and presses Join, and the Owner can cancel a pending invitation | 2026-12-31 |
+| ORG-20 to ORG-24 | The Owner can remove members. Members can leave, but the Owner cannot. Leaving revokes all permissions, is audited, and keeps historical records | 2026-12-31 |
 | ACC-5 | Permission changes are logged with five approved fields | 2026-12-30 |
+| ACC-7, ACC-8 | Only the Owner manages permissions, and delegation is not allowed | 2026-12-31 |
 | ORG-6 | A User can work in multiple Organizations simultaneously | 2026-12-30 |
 | ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
 | RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |

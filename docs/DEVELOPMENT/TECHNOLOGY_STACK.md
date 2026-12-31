@@ -22,6 +22,10 @@ Approved in [PD-06](../DECISIONS/README.md#resolved).
 | Node.js | Latest LTS. The exact version number is set at project setup |
 | Package manager | pnpm |
 
+### Authentication
+
+Approved in [ADR-004](../DECISIONS/ADR-004-AUTHENTICATION-STRATEGY.md). **Better Auth** provides Magic Link and Email OTP sign-in, with **database sessions**. Password-based authentication is not supported.
+
 ### Email
 
 Approved in [PD-14](../DECISIONS/README.md#resolved). **Resend** sends Magic Link, OTP, and Organization invitation emails. An SMS provider is out of scope.
@@ -40,7 +44,6 @@ No option has been selected. Details are in the [pending decisions register](../
 
 | Area | Decision |
 |---|---|
-| Authentication provider or library | Not covered by [PD-01](../DECISIONS/README.md#resolved) |
 | Test tools and continuous integration | PD-08 |
 | UI, validation, and chart libraries | PD-09 |
 | Hosting and deployment | PD-10 |
