@@ -28,12 +28,14 @@ Record what an Organization sells and spends, and calculate realized profit and 
 
 ## Business Rules
 
-SAL-1, SAL-2, CUS-1 to CUS-3, EXP-1, EXP-2, PNL-1, PNL-2, and PNL-4 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+SAL-1, SAL-2, CUS-1 to CUS-3, EXP-1, EXP-2, PNL-1, PNL-2, PNL-4, PUR-11, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
 - A Sale and its stock movements are recorded together.
 - Customer details are limited to name, phone, address, and optional notes.
+- New Sale does not offer Product creation (PUR-11).
+- Sales uses the tabs All Sales and Customers. Expenses uses the tabs All Expenses and Categories. See [Navigation](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#navigation-and-page-structure).
 - Each cost and expense affects profit once, including expenses already recorded with a Purchase.
 - Reported realized profit must be traceable to its Sales and costs.
 

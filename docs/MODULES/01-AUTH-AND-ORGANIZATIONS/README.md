@@ -30,7 +30,7 @@ None. This is the first sub-project.
 
 ## Business Rules
 
-ORG-1 to ORG-24, AUT-1, AUT-2, and ACC-1 to ACC-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-1 to ORG-24, AUT-1, AUT-2, ACC-1 to ACC-8, NAV-1 to NAV-5, and NAV-9 to NAV-12 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
@@ -42,6 +42,7 @@ ORG-1 to ORG-24, AUT-1, AUT-2, and ACC-1 to ACC-8 in [Business Requirements](../
 - Only the Owner manages permissions. Delegation is not allowed.
 - The Owner cannot leave their own Organization.
 - Permission change entries in the audit log record only the approved fields.
+- Members uses the tabs Members, Invitations, and Audit Log. Organization overview and settings are one page. See [Navigation](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#navigation-and-page-structure).
 
 See [Authentication and Authorization](../../DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md) and [Multi-Tenant Architecture](../../DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md).
 

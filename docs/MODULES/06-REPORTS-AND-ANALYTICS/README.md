@@ -35,7 +35,7 @@ All earlier modules:
 
 ## Business Rules
 
-ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, and PNL-1 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
@@ -43,6 +43,7 @@ ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, and PNL-1 in [Business Requirements](../..
 - Reports reuse the calculations from earlier modules and do not redefine stock, cost, or profit.
 - Reports and exports follow the same isolation and permission rules as other data.
 - Realized and unrealized figures are always labelled separately.
+- Reports uses the tabs Profit, Purchases, Sales, Stock, and Expenses. See [Navigation](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#navigation-and-page-structure). Every approved report must be reachable from them.
 - Performance is verified with realistic five-year data volumes.
 
 ## Related ADRs
@@ -58,6 +59,7 @@ Local to this module:
 
 - Which reports matter most for the first release?
 - Should reports compare one season with another?
+- Which report tabs hold the price trends (RPT-3) and the monthly and yearly performance reports (RPT-5)?
 
 ## Implementation Status
 

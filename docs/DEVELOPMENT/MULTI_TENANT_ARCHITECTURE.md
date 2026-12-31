@@ -46,7 +46,7 @@ Isolation still applies in full:
 - Data from different Organizations is never mixed (ORG-4).
 - Every report covers exactly one Organization. Combined Organization reporting is prohibited, with no exceptions (RPT-7).
 
-Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md). How a User moves between Organizations in the interface is part of the sub-project 01 design.
+Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md). Users switch Organizations from the Organization switcher (NAV-3). How each page identifies its Organization is part of the sub-project 01 design.
 
 ## Verification
 

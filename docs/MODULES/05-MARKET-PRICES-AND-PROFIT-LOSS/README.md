@@ -28,7 +28,7 @@ Record market prices over time, and estimate the profit or loss on unsold stock.
 
 ## Business Rules
 
-MKT-1 to MKT-4 and PNL-1 to PNL-4 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+MKT-1 to MKT-4, PNL-1 to PNL-4, and NAV-2 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 

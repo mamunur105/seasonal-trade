@@ -69,19 +69,20 @@ Every open question has one ID here. Other documents link to the ID instead of r
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-33 | The permission list, permission definitions, and naming convention. Who manages permissions is already approved (ACC-7, ACC-8) | Sub-project 01 design |
+| PD-33 | The permission list, permission definitions, and naming convention, including which permission allows adding a Product during a Purchase (PUR-7). Who manages permissions is already approved (ACC-7, ACC-8) | Sub-project 01 design |
 | PD-34 | Which fields a member departure entry in the audit log contains, and whether removal by the Owner is recorded and handled the same way as leaving voluntarily | Sub-project 01 design |
 
 ### Inventory and Purchasing
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-16 | Units of measure, unit conversion, and quantity precision | Sub-project 02 design |
+| PD-16 | Units of measure and the supported unit list, unit conversion, quantity precision, and whether a Product's unit can change after it has transactions | Sub-project 02 design |
 | PD-17 | Whether stock may go below zero | Sub-project 02 design |
 | PD-18 | How current stock is derived: summed on read, or a maintained balance reconciled to the ledger | Sub-project 02 design |
 | PD-19 | Opening stock entry, and any movement types beyond the confirmed list | Sub-project 02 design |
 | PD-20 | Transfer process: completed in one step, or dispatched and received separately | Sub-project 02 design |
 | PD-31 | Whether transfers can carry costs, and how those affect inventory value | Sub-project 02 design |
+| PD-35 | Whether low-stock alerts are needed, including thresholds, badges, and dashboard indicators. Not approved | Sub-project 02 design |
 | PD-22 | How additional purchase expenses are divided across the products in a Purchase | Sub-project 03 design |
 | PD-23 | Whether a Purchase must be fully allocated at once, or can be received in parts | Sub-project 03 design |
 | PD-32 | Whether a Purchase records a supplier name as plain text. A supplier module is out of scope | Sub-project 03 design |
@@ -153,5 +154,9 @@ These rules were approved directly by the user and are not pending. The full wor
 | ORG-6 | A User can work in multiple Organizations simultaneously | 2026-12-30 |
 | ORG-4, ORG-7 | Organization data is strictly isolated, and access requires permission in that Organization | 2026-12-30 |
 | RPT-7 | Reports are always Organization-specific. Combined Organization reporting is prohibited | 2026-12-30 |
+| NAV-1 to NAV-12 | Simplified navigation without submenus, page-level tabs, Products as a main item, and merged pages. No approved functionality is removed | 2026-12-31 |
+| PUR-7 to PUR-11 | A Product can be added from the New Purchase product selector, with only a name and unit, without losing purchase data. Not available in New Sale | 2026-12-31 |
+| PUR-12, PUR-13 | A Purchase goes to one Storage by default, with an optional Split. Costs are never duplicated | 2026-12-31 |
+| PUR-14 | The purchase form shows the Product's unit, with no conversion or unit-based calculation. PD-16 stays open | 2026-12-31 |
 
 **Label note:** the approval requests called Organization creation "PD-06" and invitation validity "PD-07". Those IDs belong to other decisions in this register: versions (PD-06) and the server interface (PD-07). The approved rules are therefore identified as ORG-11 and ORG-12 (creation), and ORG-15 and ORG-16 (invitation validity).
