@@ -37,7 +37,7 @@ flowchart LR
 - An **Organization** is one independent business and the data-isolation boundary.
 - A **Storage** is a warehouse or shop inside an Organization. There is no Branch entity.
 - **Permissions** are assigned directly to Users. There are no roles.
-- **Stock** is derived from an inventory ledger.
+- **Stock** belongs to each Product and is derived from an inventory ledger, with balances kept per Product and Storage.
 
 Details: [System Architecture](docs/DEVELOPMENT/SYSTEM_ARCHITECTURE.md).
 
@@ -47,7 +47,7 @@ Details: [System Architecture](docs/DEVELOPMENT/SYSTEM_ARCHITECTURE.md).
 
 | Topic | Documents |
 |---|---|
-| Product | [Project Overview](docs/DEVELOPMENT/PROJECT_OVERVIEW.md) · [Business Requirements](docs/DEVELOPMENT/BUSINESS_REQUIREMENTS.md) |
+| Product | [Project Overview](docs/DEVELOPMENT/PROJECT_OVERVIEW.md) · [Business Requirements](docs/DEVELOPMENT/BUSINESS_REQUIREMENTS.md) · [HTML Design Improvements](docs/DEVELOPMENT/HTML_DESIGN_IMPROVEMENTS.md) |
 | Architecture | [System](docs/DEVELOPMENT/SYSTEM_ARCHITECTURE.md) · [Database](docs/DEVELOPMENT/DATABASE_DESIGN.md) · [Multi-tenancy](docs/DEVELOPMENT/MULTI_TENANT_ARCHITECTURE.md) · [Authentication and Authorization](docs/DEVELOPMENT/AUTHENTICATION_AUTHORIZATION.md) |
 | Standards | [Security](docs/DEVELOPMENT/SECURITY_GUIDELINES.md) · [Coding](docs/DEVELOPMENT/CODING_STANDARDS.md) · [Testing](docs/DEVELOPMENT/TESTING_STRATEGY.md) · [Documentation](docs/DEVELOPMENT/DOCUMENTATION_RULES.md) |
 | Decisions | [Accepted decisions and pending decisions register](docs/DECISIONS/README.md) |

@@ -36,7 +36,9 @@ Use these terms consistently in documentation, code, and the interface.
 | Sale | One selling transaction. Can contain multiple Products. |
 | Transfer | A recorded movement of stock between two Storages in one Organization. |
 | Inventory movement | One ledger entry that changes stock of a Product in a Storage. |
-| Inventory ledger | The full record of inventory movements, from which current stock is derived. |
+| Inventory ledger | The full record of inventory movements, from which current stock is derived. The authoritative source for stock. |
+| Stock balance | The maintained quantity of one Product in one Storage, updated together with each inventory movement. |
+| Reconciliation | Comparing stock balances with the inventory ledger to detect any discrepancy. |
 | Market price | A timestamped price recorded for a Product. |
 | Realized profit/loss | Profit or loss from completed Sales. |
 | Unrealized profit/loss | Estimated profit or loss on unsold stock, using the latest available market price. |

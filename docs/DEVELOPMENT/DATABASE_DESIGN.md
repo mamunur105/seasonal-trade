@@ -19,6 +19,8 @@ erDiagram
     PRODUCT ||--o{ MARKET_PRICE : "priced by"
     PRODUCT ||--o{ INVENTORY_MOVEMENT : "moved by"
     STORAGE ||--o{ INVENTORY_MOVEMENT : "location of"
+    PRODUCT ||--o{ STOCK_BALANCE : "held as"
+    STORAGE ||--o{ STOCK_BALANCE : "location of"
 ```
 
 Names are conceptual. The diagram omits permissions, audit records, transfers, and allocations, which are defined in their module designs.
@@ -40,6 +42,9 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 | A Base Unit cannot change once the Product has a transaction, and a Conversion Quantity cannot change once the Bundle has been used. | PRD-10, PRD-11 |
 | Inventory movements hold Base Unit quantities. | PRD-6 |
 | Stock is never edited directly and never falls below zero. | INV-5, INV-6 |
+| The ledger is the source of truth. One balance is maintained per Product and Storage, updated in the same database transaction as its movement, and changed in no other way. | [ADR-006](../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md) |
+| Balances can be reconciled to the ledger, so that any discrepancy is detected. | ADR-006 |
+| The Stock section has no balance of its own. | INV-8 |
 | The allocations of a Purchase line add up to its full quantity. | PUR-15 |
 | Each Purchase and Sale line stores the entered values, the Conversion Quantity used, and the Base Unit quantity. | PRD-7, PRD-8 |
 | A new market price is a new record. | MKT-3 |
@@ -63,4 +68,4 @@ To be confirmed in the sub-project 01 design:
 
 ## Open Decisions
 
-PD-15, PD-18, PD-19, PD-21, PD-22, PD-24, PD-28, PD-31, PD-34, and PD-36 to PD-39 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-15, PD-19, PD-21, PD-22, PD-24, PD-28, PD-31, PD-34, and PD-36 to PD-40 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).

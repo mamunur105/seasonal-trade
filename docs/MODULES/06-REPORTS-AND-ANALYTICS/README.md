@@ -35,7 +35,7 @@ All earlier modules:
 
 ## Business Rules
 
-ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, EXP-3, PRD-8, PRD-9, PRD-12, PRD-13, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, EXP-3, PRD-8, PRD-9, PRD-12, PRD-13, INV-7, INV-8, NAV-2, and NAV-8 in [Business Requirements](../../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
 
 ## Important Constraints
 
@@ -50,10 +50,11 @@ ORG-4, ORG-7, ORG-13, RPT-1 to RPT-7, PNL-1, EXP-3, PRD-8, PRD-9, PRD-12, PRD-13
 
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
+- [ADR-006: Stock ledger and maintained balance](../../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md)
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-29, and PD-09 for charts. PD-11 and PD-12 apply only if measured performance requires them. Results from PD-21, PD-28, and PD-39 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-29, and PD-09 for charts. PD-11 and PD-12 apply only if measured performance requires them. Results from PD-21, PD-28, PD-39, and PD-40 also apply.
 
 Local to this module:
 

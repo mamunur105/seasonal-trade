@@ -2,7 +2,7 @@
 
 This page describes the high-level structure. Detailed designs are written per module when each sub-project begins.
 
-**Status:** the technologies, tenant rules, and [API interface](#api-interface) are Accepted. The rest of the layering below is a **proposed** baseline, to be confirmed in the sub-project 01 design.
+**Status:** the technologies, tenant rules, [API interface](#api-interface), and [stock ledger and balance](../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md) are Accepted. The rest of the layering below is a **proposed** baseline, to be confirmed in the sub-project 01 design.
 
 ## Overview
 
@@ -47,7 +47,7 @@ Later modules may also use earlier modules directly. Earlier modules must not de
 
 ## Architectural Principles
 
-1. **One source for stock.** Only the inventory ledger changes stock. Purchases, sales, transfers, and adjustments all record movements through it.
+1. **One source for stock.** Only the inventory ledger changes stock. Purchases, sales, transfers, and adjustments all record movements through it. The maintained balance is updated only with its movement and is reconciled to the ledger ([ADR-006](../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md)).
 2. **Atomic business operations.** A transaction and its inventory movements succeed or fail together.
 3. **One source for each calculation.** Stock, cost, and profit rules each live in one place and are reused by reports.
 4. **Preserved history.** Financial, inventory, and price records are not silently overwritten.
@@ -55,7 +55,7 @@ Later modules may also use earlier modules directly. Earlier modules must not de
 
 ## Open Decisions
 
-PD-10 to PD-13, and PD-18 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
+PD-10 to PD-13 in the [pending decisions register](../DECISIONS/README.md#pending-decisions-register).
 
 ## Related Documents
 

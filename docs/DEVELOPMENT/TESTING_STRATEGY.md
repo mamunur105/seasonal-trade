@@ -43,6 +43,8 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 | Area | Must verify | Rules |
 |---|---|---|
 | Ledger | Current stock always equals the total of recorded movements, and cannot be edited directly | INV-1, INV-3, INV-5 |
+| Stock balance | A movement and its balance update succeed or fail together, a balance cannot be changed any other way, and reconciliation detects a balance that differs from the ledger | [ADR-006](../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md) |
+| Stock views | A Product's page and the Stock section show the same quantities | INV-7, INV-8 |
 | Negative stock | A Sale beyond the available stock is rejected, and no operation leaves stock below zero | INV-6 |
 | Transfers | Source and destination both change, or neither does, immediately and in one step, and total stock is unchanged | STO-5, STO-6 |
 | Purchases | Splitting stock across Storages does not change the total cost, and a Purchase that is not fully allocated is rejected | PUR-3, PUR-4, PUR-15 |
@@ -56,7 +58,7 @@ Rule IDs refer to [Business Requirements](BUSINESS_REQUIREMENTS.md).
 | Concurrency | Simultaneous stock changes do not corrupt stock | INV-3 |
 | History | Reports remain correct and usable with five years of data | RPT-6 |
 
-Expected cost and profit amounts cannot be tested until the costing method is approved (PD-21).
+Expected cost and profit amounts cannot be tested until the costing method and level are approved (PD-21, PD-40).
 
 ## Rules
 

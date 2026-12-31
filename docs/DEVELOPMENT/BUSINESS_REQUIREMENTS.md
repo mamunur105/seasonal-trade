@@ -126,8 +126,19 @@ Open: PD-31.
 | INV-4 | Movement history is preserved and traceable to the transaction that caused it. |
 | INV-5 | Stock is never edited directly. It changes only through movements, such as purchases, sales, transfers, and adjustments or losses, and the balance is calculated from them. |
 | INV-6 | Negative stock is not allowed. A Sale is rejected if the available stock is insufficient. |
+| INV-7 | The Product is the primary owner of stock information. Stock information about one Product belongs to that Product's context. |
+| INV-8 | The Stock section is a consolidated overview of stock across all Products and Storages in the Organization. It does not maintain an independent or duplicate stock balance. |
 
-Open: PD-18, PD-19, PD-24, PD-36, PD-38.
+The two sections answer different questions:
+
+| Section | Question |
+|---|---|
+| Products | What is the stock position of this particular Product? |
+| Stock | What stock does the Organization have across Products and Storages? |
+
+Both read the same balances, which are kept per Product and Storage and checked against the ledger. See [ADR-006](../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md).
+
+Open: PD-19, PD-24, PD-36, PD-38, PD-40.
 
 ## Purchases
 
@@ -176,7 +187,7 @@ Open: PD-21, PD-22, PD-26, PD-32, PD-33, PD-36.
 | SAL-3 | Sale entry displays the current cost of the selected Product. |
 | SAL-4 | When the sale price is entered or changed, the estimated profit or loss is calculated from the applicable Product cost and shown immediately, clearly indicated as a profit or a loss. General business expenses are not part of this estimate. |
 
-Open: PD-21 (how the Product cost in SAL-3 and SAL-4 is calculated), PD-24, PD-26.
+Open: PD-21 and PD-40 (how the Product cost in SAL-3 and SAL-4 is calculated), PD-24, PD-26.
 
 ## Customers
 
@@ -218,7 +229,7 @@ Open: PD-27.
 | PNL-3 | Unrealized profit/loss is an estimate for unsold stock, using the latest available market price. |
 | PNL-4 | Applicable purchase costs and expenses are included without double-counting. |
 
-Open: PD-21, PD-27. The costing method is not approved, so no profit formula is approved until PD-21 is resolved.
+Open: PD-21, PD-27, PD-40. The costing method is not approved, so no profit formula is approved until PD-21 is resolved.
 
 ## Reporting and History
 
@@ -265,6 +276,8 @@ Open: PD-28, PD-29.
 | Reports | Profit, Purchases, Sales, Stock, Expenses |
 | Members | Members, Invitations, Audit Log |
 | Organization | None. Overview and settings are merged |
+
+Products and Stock are separate items with different purposes (INV-7, INV-8). Approved changes to how the prototype presents them are in [HTML Design Improvements](HTML_DESIGN_IMPROVEMENTS.md).
 
 Open: PD-19 (whether opening stock is a movement type, and so how it appears in Movements), PD-33, PD-35.
 

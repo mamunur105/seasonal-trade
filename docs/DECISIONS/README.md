@@ -14,6 +14,7 @@ This directory is the source of truth for what has been decided and what has not
 | [ADR-003](ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md) | Direct Permission Assignment | Accepted | 2026-12-30 |
 | [ADR-004](ADR-004-AUTHENTICATION-STRATEGY.md) | Authentication strategy | Accepted | 2026-12-31 |
 | [ADR-005](ADR-005-PRODUCT-UNITS.md) | Product units and historical conversion | Accepted | 2026-12-31 |
+| [ADR-006](ADR-006-STOCK-LEDGER-AND-BALANCE.md) | Stock ledger and maintained balance | Accepted | 2026-12-31 |
 
 ## ADR Statuses
 
@@ -77,7 +78,6 @@ Every open question has one ID here. Other documents link to the ID instead of r
 
 | ID | Decision needed | Needed by |
 |---|---|---|
-| PD-18 | How current stock is derived: summed on read, or a maintained balance reconciled to the ledger | Sub-project 02 design |
 | PD-19 | How opening stock is recorded in the ledger, whether it can be entered after a Product is created, and any movement types beyond the confirmed list. Entry during Product creation is approved (PRD-14) | Sub-project 02 design |
 | PD-38 | How opening stock is valued. Only its Storage and quantity are approved | Sub-project 02 design |
 | PD-31 | Whether transfers can carry costs, and how those affect inventory value | Sub-project 02 design |
@@ -92,7 +92,8 @@ Every open question has one ID here. Other documents link to the ID instead of r
 |---|---|---|
 | PD-15 | Currency and time zone rules: one per Organization or more, and rounding | Sub-project 01 design |
 | PD-21 | Product costing method. **Pending:** Weighted Average Cost and FIFO are under consideration, and neither is approved | Sub-project 02 design |
-| PD-24 | How posted transactions are corrected, cancelled, or returned | Sub-project 02 design |
+| PD-40 | Whether Product cost is tracked across the whole Organization or separately for each Storage | Sub-project 02 design |
+| PD-24 | How posted transactions, including Purchases, Sales, and stock adjustments, are corrected, cancelled, or returned | Sub-project 02 design |
 | PD-39 | Whether general business expenses are ever attributed to a Storage. They are not added to Product cost (EXP-3) | Sub-project 04 design |
 | PD-26 | Whether payments and outstanding balances are tracked for purchases and sales. Not requested so far | Sub-project 03 design |
 | PD-27 | Market price definition: per Organization or per Storage, which unit a price refers to, and how missing or old prices are handled | Sub-project 05 design |
@@ -127,6 +128,7 @@ PD-21 is listed early on purpose. Costing determines what the inventory ledger a
 | PD-07 | Accepted | 2026-12-30 | Route Handlers are the only API interface. Server Actions are not used. See [API Interface](../DEVELOPMENT/SYSTEM_ARCHITECTURE.md#api-interface) | None |
 | PD-16 | Accepted | 2026-12-31 | One Base Unit per Product, optional custom Bundles (first called Additional Units) with a Conversion Quantity, transactions in any configured unit, inventory in the Base Unit, and preserved historical conversions. No fixed unit list. See [ADR-005](ADR-005-PRODUCT-UNITS.md) | Precision and rounding (PD-36) |
 | PD-17 | Accepted | 2026-12-31 | Negative stock is not allowed, and a Sale is rejected if available stock is insufficient. See INV-6 in [Inventory Ledger](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#inventory-ledger) | None |
+| PD-18 | Accepted | 2026-12-31 | The ledger is the source of truth. A balance per Product and Storage is maintained for reads, updated atomically with each movement, and reconciled to the ledger. See [ADR-006](ADR-006-STOCK-LEDGER-AND-BALANCE.md) | Reconciliation schedule and handling of discrepancies ([sub-project 02](../MODULES/02-PRODUCTS-AND-INVENTORY/README.md#open-questions)) |
 | PD-20 | Accepted | 2026-12-31 | A transfer is completed in one step, with no receiving step. See STO-6 in [Storage](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#storage) | Transfer costs (PD-31) |
 | PD-23 | Accepted | 2026-12-31 | The full purchased quantity must be allocated to one or more Storages. See PUR-15 in [Purchases](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#purchases) | None |
 | PD-25 | Accepted | 2026-12-31 | Direct purchase-related costs are part of inventory cost. General business expenses stay separate from Product cost and count in overall profit/loss. See EXP-3 in [Expenses](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md#expenses) | Dividing direct costs across products (PD-22), and attributing expenses to a Storage (PD-39) |
@@ -144,7 +146,7 @@ These approvals settle points that PD-01, PD-03, and PD-05 left open. D1 to D3 a
 
 ## Approved Business Rules
 
-These rules were approved directly by the user and are not pending. The full wording is in [Business Requirements](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md).
+These rules were approved directly by the user and are not pending. The full wording is in [Business Requirements](../DEVELOPMENT/BUSINESS_REQUIREMENTS.md), unless the row links elsewhere.
 
 | Rules | Approved decision | Date |
 |---|---|---|
@@ -170,6 +172,8 @@ These rules were approved directly by the user and are not pending. The full wor
 | PRD-13, PRD-14 | Quantities are broken down into Bundles automatically, and opening stock can be entered while creating a Product | 2026-12-31 |
 | STO-6 | Transfers take effect immediately in both Storages, with no receiving step | 2026-12-31 |
 | INV-5, INV-6 | Stock changes only through movements, and negative stock is not allowed | 2026-12-31 |
+| INV-7, INV-8 | The Product is the primary owner of stock information. Stock is a consolidated overview with no separate balance | 2026-12-31 |
+| DSG-1 to DSG-14 | Improvements to the HTML design prototype, approved but not implemented. The full list is in [HTML Design Improvements](../DEVELOPMENT/HTML_DESIGN_IMPROVEMENTS.md) | 2026-12-31 |
 | PUR-15, PUR-16 | A Purchase is fully allocated, and its direct costs are included in inventory cost | 2026-12-31 |
 | SAL-3, SAL-4 | Sale entry shows the current Product cost and an immediate estimated profit or loss | 2026-12-31 |
 | EXP-3 | General business expenses are separate from Product cost and count in overall profit/loss | 2026-12-31 |

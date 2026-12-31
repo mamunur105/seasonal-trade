@@ -34,8 +34,8 @@ SAL-1 to SAL-4, CUS-1 to CUS-3, EXP-1 to EXP-3, INV-6, PNL-1, PNL-2, PNL-4, PUR-
 
 ## Important Constraints
 
-- A Sale and its stock movements are recorded together. A Sale is rejected if available stock is insufficient (INV-6).
-- The estimate shown during Sale entry excludes general business expenses, and its Product cost depends on the pending costing method (PD-21).
+- A Sale and its stock movements are recorded together, and each movement and its balance update are atomic ([ADR-006](../../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md)). A Sale is rejected if available stock is insufficient (INV-6).
+- The estimate shown during Sale entry excludes general business expenses, and its Product cost depends on the pending costing method and level (PD-21, PD-40).
 - General business expenses are not added to Product cost, but count in overall profit/loss (EXP-3).
 - Customer details are limited to name, phone, address, and optional notes.
 - New Sale does not offer Product creation (PUR-11).
@@ -49,10 +49,11 @@ SAL-1 to SAL-4, CUS-1 to CUS-3, EXP-1 to EXP-3, INV-6, PNL-1, PNL-2, PNL-4, PUR-
 - [ADR-002: Multi-tenant architecture](../../DECISIONS/ADR-002-MULTI-TENANT-ARCHITECTURE.md)
 - [ADR-003: Direct Permission Assignment](../../DECISIONS/ADR-003-DIRECT-PERMISSION-ASSIGNMENT.md)
 - [ADR-005: Product units](../../DECISIONS/ADR-005-PRODUCT-UNITS.md)
+- [ADR-006: Stock ledger and maintained balance](../../DECISIONS/ADR-006-STOCK-LEDGER-AND-BALANCE.md)
 
 ## Open Questions
 
-From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-39. Results from PD-21, PD-24, PD-26, PD-36, and PD-37 also apply.
+From the [pending decisions register](../../DECISIONS/README.md#pending-decisions-register): PD-39. Results from PD-21, PD-24, PD-26, PD-36, PD-37, and PD-40 also apply.
 
 Local to this module:
 
