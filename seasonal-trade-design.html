@@ -219,20 +219,39 @@ dialog.wide{width:min(660px,calc(100vw - 32px))}
 dialog.drawer{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;border-radius:0;width:min(400px,100vw)}
 dialog.pal{margin-top:12vh;width:min(560px,calc(100vw - 32px))}.pal input{height:50px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;font-size:16px;outline:0!important;padding:0 18px!important}.pal ul{padding:6px;max-height:340px;overflow:auto}.pal li a{display:flex;gap:10px;padding:9px 12px;border-radius:5px;color:var(--ink);text-decoration:none}.pal li a span{margin-left:auto;color:var(--ink2);font-size:13px}.pal li a.on,.pal li a:hover{background:var(--hover)}
 .nl li{padding:12px 0;border-top:1px solid var(--line)}.nl li:first-child{border:0;padding-top:0}.nl b{display:block}
-#toasts{position:fixed;right:20px;bottom:20px;z-index:95;display:grid;gap:8px}
+#toasts{position:fixed;right:20px;bottom:72px;z-index:95;display:grid;gap:8px}
 .toast{display:flex;gap:10px;align-items:center;background:var(--tip);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:var(--pop);animation:dl .22s var(--ease);max-width:380px}.toast svg.ic{color:#7fd6a4}
 .sk{background:var(--line);border-radius:4px;animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{opacity:.5}}
 
+/* design review panel: outside the product (NAV-11) */
+.rvb{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border:0;border-radius:99px;background:#18171c;color:#fff;font-weight:600;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 10px 26px -8px rgba(15,15,18,.5)}.rvb:hover{background:#34323b}
+#review{position:fixed;inset:0 0 0 auto;margin:0;height:100vh;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;border-radius:0;overflow:auto;overscroll-behavior:contain}#review[open]{animation:rvin .24s var(--ease)}@keyframes rvin{from{transform:translateX(48px);opacity:0}}
+.rvh{position:sticky;top:0;z-index:1;background:var(--surface);padding:18px 20px 12px;border-bottom:1px solid var(--line)}.rvh>div{display:flex;align-items:flex-start;gap:12px}.rvh>div>div{flex:1}.rvh p{color:var(--ink2);font-size:13px;margin-top:2px}.rvh input{margin-top:12px}
+#review section{padding:18px 12px 0}#review section:last-of-type{padding-bottom:28px}#review section h3{padding:0 8px 6px}
+#review li a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}#review li a:hover{background:var(--hover)}#review li a[aria-current=page]{background:var(--tint);color:var(--on-tint)}#review li code{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink2);text-align:right;overflow-wrap:anywhere}#review li a[aria-current=page] code{color:inherit}
+@media (max-width:720px){body:has(.botnav) .rvb{bottom:calc(74px + env(safe-area-inset-bottom))}.rvb{right:14px;bottom:14px}#review li a{padding:10px 8px}}
+@media print{.rvb{display:none}}
+
 /* auth */
-main.auth{max-width:none;padding:0}.auth{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface)}
-.auth .pane{display:flex;flex-direction:column;padding:28px 40px}
-.auth .box{width:100%;max-width:380px;margin:auto;padding:32px 0}
-.auth h1{font-size:32px;letter-spacing:-.03em}.auth .box>p{color:var(--ink2);margin:6px 0 22px}
-.brand{display:flex;gap:10px;align-items:center;font-weight:650;font-size:16px;color:inherit;text-decoration:none}
-.auth .art{background:#141317;color:#fff;display:flex;flex-direction:column;justify-content:space-between;margin:12px;border-radius:22px;padding:44px 44px 34px;overflow:hidden;gap:26px}
-.auth .art p{font-size:40px;line-height:1.08;font-weight:650;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}.auth .art small{color:#b7b5c0;font-size:16px;font-weight:400;letter-spacing:0;display:block;margin-top:14px;max-width:38ch;line-height:1.5}
+main.auth{max-width:none;padding:0}.auth{--ag:#ffb534;--ai:#2b1500;--ab:#8c0f58;--at:#fff;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(440px,1fr) minmax(0,1.35fr);background:var(--surface)}
+:root[data-theme=dark] .auth{--ag:#2c0d20;--ai:#ffe9c9;--ab:#ffb534;--at:#2b1500}
+.auth .pane{display:flex;flex-direction:column;padding:32px 40px}
+.auth .box{width:100%;max-width:400px;margin:auto;padding:32px 0}
+.auth h1{font-size:36px;line-height:1.12;letter-spacing:-.032em;text-wrap:balance}.auth .box>p{color:var(--ink2);margin:10px 0 28px;font-size:15px}
+.auth .box .btn.w,.auth .box input:not([data-otp]){height:48px;font-size:15px;border-radius:11px}.auth .box input:not([data-otp]){padding:0 14px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:650;font-size:16px;color:var(--ink);text-decoration:none}
+.mailto{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:24px;border-radius:11px;background:var(--bg);font-size:15px}.mailto svg.ic{color:var(--brand)}.mailto b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.auth .art{background:var(--ag);color:var(--ai);display:grid;place-items:center;padding:28px;overflow:hidden}
+.wheel{position:relative;width:min(100%,760px,calc(100vh - 56px));container-type:inline-size}.wheel svg{display:block;width:100%;overflow:visible}
+.wheel text{font-size:12.5px;font-weight:600;fill:var(--ai)}.wheel .nm{fill:var(--at);font-size:12px}.wheel .by,.wheel .sl{fill:none;stroke:var(--ab);stroke-linecap:round}.wheel .by{stroke-width:21}.wheel .sl{stroke-width:4}.wheel .rg{fill:none;stroke:var(--ai);stroke-opacity:.13}
+.wheel .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wheel .mid p{font-size:5.1cqw;line-height:1.08;font-weight:650;letter-spacing:-.035em;max-width:10.5ch;text-wrap:balance}.wheel .mid small{font-size:max(13px,2.05cqw);line-height:1.45;max-width:30ch;margin-top:1.8cqw;text-wrap:balance}
+.wheel .key{display:flex;gap:16px;margin-top:2.4cqw;font-size:13px;font-weight:600}.wheel .key span{display:flex;align-items:center;gap:7px}.wheel .key i{width:20px;height:10px;border-radius:5px;background:var(--ab)}.wheel .key i.s{height:4px}
+@media (prefers-reduced-motion:no-preference){.wheel.in .by,.wheel.in .sl{stroke-dasharray:1 2;animation:grow 1s var(--ease) backwards;animation-delay:calc(var(--n)*70ms)}.wheel.in .sl{animation-duration:1.5s;animation-delay:calc(var(--n)*70ms + .25s)}.wheel.in .nm{animation:fadein .4s .75s backwards}}
+@keyframes grow{from{stroke-dashoffset:1;stroke-opacity:0}}@keyframes fadein{from{opacity:0}}
+@media (max-width:1023px){.auth{grid-template-columns:minmax(0,1fr);grid-template-rows:172px 1fr}.auth .art{order:-1;display:block;place-items:normal;height:172px;padding:0}.wheel{width:720px;left:50%;margin-left:-360px;top:16px}.wheel .mid{display:none}.auth .pane{padding:24px 20px}.auth .box{margin:0 auto auto;padding:36px 0}.auth h1{font-size:30px}}
 .or{display:flex;align-items:center;gap:12px;color:var(--ink2);margin:14px 0;font-size:13px}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
-.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px}.otp input{height:52px!important;text-align:center;font-size:22px;font-weight:600;padding:0!important}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:8px}.otp input{height:58px!important;border-radius:11px;text-align:center;font-size:22px;font-weight:600;padding:0!important}
 .stic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:var(--brand);margin-bottom:16px}.stic svg.ic{width:24px;height:24px}.stic.good{background:var(--good-bg);color:var(--good)}.stic.bad{background:var(--bad-bg);color:var(--bad)}
 .stic.spin:after{content:"";width:22px;height:22px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
 .orglist li{border:1px solid var(--line);border-radius:var(--r2);margin-bottom:8px}.orglist a{display:flex;gap:12px;align-items:center;padding:12px 14px;color:var(--ink);text-decoration:none;border-radius:inherit}.orglist a:hover{background:var(--hover)}.orglist div{flex:1}
@@ -270,8 +289,7 @@ main.auth{max-width:none;padding:0}.auth{min-height:100vh;min-height:100dvh;disp
   .hb>div{grid-template-columns:96px 1fr 72px;gap:10px}
   .panel>header,.panel>.pb{padding-left:16px;padding-right:16px}.lg{padding-left:16px}
   dialog:not(.drawer):not(.pal){margin:auto 0 0;width:100vw;max-width:none;border-radius:12px 12px 0 0;max-height:92dvh}.df .btn{flex:1}
-  #toasts{left:16px;right:16px;bottom:76px}
-  .auth{grid-template-columns:1fr}.auth .art{display:none}.auth .pane{padding:20px}
+  #toasts{left:16px;right:16px;bottom:126px}
   body:has(.auth){padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -723,13 +741,18 @@ const nf404=()=>head('Not found')+panel('','',empty('search','We couldn’t find
 
 /* ---------- Sign-in, joining and creating an Organization ---------- */
 const brand=`<span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#a8186c"/><path d="M6 14.500h16" stroke="#fff" stroke-width="1.500"/><path d="M8 13V9.500h3V13zM12.500 13V6h3v7z" fill="#ffc25c"/><path d="M12.500 16h3v3h-3zM17 16h3v6h-3z" fill="#ffd3e8"/></svg>Seasonal Trade</span>`;
-function artStrip(){const b=[2,5,9,14,18,11,4,0,0,3,6,2],s=[6,4,3,3,5,8,11,13,12,10,9,11];return`<svg viewBox="0 0 480 220" width="100%" aria-hidden="true">${b.map((v,i)=>`${v?`<path d="${rb(i*40+7,104-v*5.200,26,v*5.200)}" fill="#ffa726"/>`:''}<path transform="matrix(1 0 0 -1 0 212)" d="${rb(i*40+7,104-s[i]*5.200,26,s[i]*5.200)}" fill="#e0459c"/><text x="${i*40+20}" y="216" text-anchor="middle" font-size="12" fill="#a3a1ad">${MONTHS[i][0]}</text>`).join('')}</svg>`}
-const auth=(inner,foot='There are no passwords in Seasonal Trade.')=>`<main class="auth" id="main"><div class="pane"><a class="brand" href="#/signin">${brand}</a><div class="box">${inner}</div><div class="small muted">${foot}</div></div><div class="art"><p>Buy at harvest. Sell through the year.<small>Purchases, stock, sales and profit for seasonal traders, in one place.</small></p>${artStrip()}</div></main>`;
+/** The trading year as a wheel: thick while a product is bought, thin while it is sold. January starts at the top. */
+let WHEELED=false;
+function yearWheel(){const C=320,T=innerWidth<1024?-120:0,pt=(r,a)=>{const x=(a-90)*Math.PI/180;return(C+r*Math.cos(x)).toFixed(1)+' '+(C+r*Math.sin(x)).toFixed(1)},arc=(r,a,b,back)=>back?`M${pt(r,b)}A${r} ${r} 0 ${b-a>180?1:0} 0 ${pt(r,a)}`:`M${pt(r,a)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${pt(r,b)}`;
+  const L=[['Red onion',3,5,10],['Medjool dates',8,10,14],['Garlic',4,6,12],['Walnuts',9,11,15],['Dried ginger',0,2,10]];const first=!WHEELED;WHEELED=true;
+  return`<div class="wheel ${first?'in':''}"><svg viewBox="-10 -10 660 660" aria-hidden="true">${MONTHS.map((m,i)=>`<text x="${pt(313,i*30+15+T).split(' ')[0]}" y="${+pt(313,i*30+15+T).split(' ')[1]+4}" text-anchor="middle">${m}</text>`).join('')}${L.map(([n,a,b,e],i)=>{const R=276-i*27,k=600/R,m=((a+b)*15+T+360)%360,back=m>95&&m<265;return`<g style="--n:${i}"><circle class="rg" cx="${C}" cy="${C}" r="${R}"/><path class="sl" pathLength="1" d="${arc(R,b*30+T,e*30-2+T)}"/><path class="by" pathLength="1" d="${arc(R,a*30+k+T,b*30-k+T)}"/><path id="wh${i}" fill="none" d="${arc(R,a*30+T,b*30+T,back)}"/><text class="nm" dy=".35em" text-anchor="middle"><textPath href="#wh${i}" startOffset="50%">${n}</textPath></text></g>`}).join('')}</svg><div class="mid"><p>Buy at harvest. Sell through the year.</p><small>Purchases, stock, sales and profit for seasonal traders, in one place.</small><div class="key"><span><i></i>Buying</span><span><i class="s"></i>Selling</span></div></div></div>`}
+const mailRow=()=>`<div class="mailto">${ic('mail')}<b>${esc(AUTH.email||'elena@harvestlane.example')}</b><a href="#/signin">Change</a></div>`;
+const auth=(inner,foot='There are no passwords in Seasonal Trade.')=>`<main class="auth" id="main"><div class="pane"><a class="brand" href="#/signin">${brand}</a><div class="box">${inner}</div><div class="small muted">${foot}</div></div><div class="art">${yearWheel()}</div></main>`;
 const st=(i,k='')=>`<div class="stic ${k}">${i?ic(i):''}</div>`,em=()=>`<strong style="color:var(--ink);overflow-wrap:anywhere">${esc(AUTH.email||ME.email)}</strong>`;
 const AV={
   signin:()=>auth(`<h1 tabindex="-1">Sign in</h1><p>Enter your email. New here? The same step creates your account.</p><form data-form="signin" novalidate>${field('Email address',`<input type="email" name="email" value="${esc(AUTH.email)}" placeholder="name@company.com" autocomplete="email">`)}<p class="err" role="alert" data-err></p><button class="btn p w" style="margin-top:14px" name="how" value="link">${ic('mail')}<span>Email me a sign-in link</span></button><div class="or">or</div><button class="btn w" name="how" value="code"><span>Email me a 6-digit code</span></button></form>`),
-  'link-sent':()=>auth(`${st('mail')}<h1 tabindex="-1">Check your email</h1><p>We sent a sign-in link to ${em()}. Open it on this device to continue.</p><a class="btn p w" href="#/signin/confirming">Open the link</a><p style="margin:18px 0 0" class="small muted">No email? Check your spam folder, or <button class="link" data-act="resend">send another link</button>.</p><p style="margin:8px 0 0" class="small"><a href="#/signin/code">Use a 6-digit code</a> or <a href="#/signin">change email</a></p>`),
-  code:()=>auth(`${st('mail')}<h1 tabindex="-1">Enter your code</h1><p>We sent a 6-digit code to ${em()}.</p><form data-form="otp" novalidate><fieldset><legend class="sr">6-digit code</legend><div class="otp">${[1,2,3,4,5,6].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i}" data-otp ${i===1?'autocomplete="one-time-code"':''}>`).join('')}</div></fieldset><p class="err" role="alert" data-err></p><button class="btn p w" style="margin-top:12px">Verify code</button></form><p style="margin:18px 0 0" class="small muted">No email is sent in this sample. Enter any 6 digits. <button class="link" data-act="resend">Send another code</button></p><p style="margin:8px 0 0" class="small"><a href="#/signin/link-sent">Use a sign-in link</a> or <a href="#/signin">change email</a></p>`),
+  'link-sent':()=>auth(`<h1 tabindex="-1">Check your email</h1><p>We sent you a sign-in link. Open it on this device to continue.</p>${mailRow()}<a class="btn p w" href="#/signin/confirming">Open the link</a><p style="margin:18px 0 0" class="small muted">No email? Check your spam folder, or <button class="link" data-act="resend">send another link</button>.</p><p style="margin:8px 0 0" class="small"><a href="#/signin/code">Use a 6-digit code instead</a></p>`),
+  code:()=>auth(`<h1 tabindex="-1">Enter your code</h1><p>We sent you a 6-digit code.</p>${mailRow()}<form data-form="otp" novalidate><fieldset><legend class="sr">6-digit code</legend><div class="otp">${[1,2,3,4,5,6].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i}" data-otp ${i===1?'autocomplete="one-time-code"':''}>`).join('')}</div></fieldset><p class="err" role="alert" data-err></p><button class="btn p w" style="margin-top:12px">Verify code</button></form><p style="margin:18px 0 0" class="small muted">No email is sent in this sample. Enter any 6 digits. <button class="link" data-act="resend">Send another code</button></p><p style="margin:8px 0 0" class="small"><a href="#/signin/link-sent">Use a sign-in link instead</a></p>`),
   confirming:()=>auth(`<div class="stic spin"></div><h1 tabindex="-1">Confirming your email</h1><p role="status">This takes a moment.</p>`),
   expired:()=>auth(`${st('clock','bad')}<h1 tabindex="-1">This link no longer works</h1><p>Sign-in links expire and can only be used once. Request a new one to continue.</p><a class="btn p w" href="#/signin">Request a new link</a>`)};
 const MEP=['iv','ia'];
@@ -749,6 +772,27 @@ function pager(list,x,base,name){const l=[...list].sort((a,b)=>a.date+a.id<b.dat
 /** Applies the filter carried by links such as "sales to this customer". */
 let PRE=null;
 function preset(r){if(PRE){if(TS[PRE[0]])TS[PRE[0]].f[PRE[1]]='';PRE=null}const m={'stock/movements':['mov','s',r[2]],'sales/customer':['sal','c',r[2]],'expenses/category':['exp','c',O.cats[r[2]]]}[r[0]+'/'+r[1]];if(m&&m[2]){const s=TS[m[0]]||={q:'',f:{},sort:m[0]==='mov'?null:'d',dir:m[0]==='mov'?1:-1,page:0};s.q='';s.f={[m[1]]:m[2]};s.page=0;PRE=m}}
+/* ---------- Design review: the address of every page. Not part of the product (NAV-11). ---------- */
+const PAGES=[['Sign in',[['Sign in','signin'],['Sign-in link sent','signin/link-sent'],['Enter 6-digit code','signin/code'],['Confirming email','signin/confirming?hold=1'],['Link expired','signin/expired'],['Join by invitation','join'],['Wrong email for invitation','join/mismatch'],['Invitation expired','join/expired']]],
+ ['Overview',[['Overview','dashboard'],['Overview as a member','dashboard?org=CG'],['Overview of a new organization','dashboard?org=EX']]],
+ ['Products',[['Product list','products'],['Product details','products/p3'],['Product stock movements','products/p3/movements'],['Product purchase history','products/p3/purchases'],['Product sales history','products/p3/sales'],['Add product','products?open=product'],['Edit product','products/p3?open=product|p3']]],
+ ['Stock',[['Current stock','stock'],['Movements','stock/movements'],['Movements in one storage','stock/movements/s3'],['Storages','stock/storages'],['Add storage','stock/storages?open=storage'],['Opening stock','stock?open=opening'],['Adjust stock','stock?open=adjust|p6'],['Transfer stock','stock?open=transfer|p6']]],
+ ['Purchases',[['Purchase list','purchases'],['New purchase','purchases/new'],['Purchase details','purchases/P-1040'],['Empty purchase list','purchases?org=EX']]],
+ ['Sales',[['Sales list','sales'],['New sale','sales/new'],['Sale details','sales/S-2143'],['Customers','sales/customers'],['Sales to one customer','sales/customer/c1'],['Add customer','sales/customers?open=customer']]],
+ ['Expenses',[['Expense list','expenses'],['Expense details','expenses/E-3055'],['Categories','expenses/categories'],['Expenses in one category','expenses/category/0'],['Add expense','expenses?open=expense'],['Add category','expenses/categories?open=category']]],
+ ['Market prices',[['Latest prices','prices'],['Price history','prices/p3'],['Record price','prices?open=price']]],
+ ['Reports',[['Profit','reports/profit'],['Purchases','reports/purchases'],['Sales','reports/sales'],['Stock','reports/stock'],['Expenses','reports/expenses']]],
+ ['Members',[['Member list','members'],['Invite a member','members/invite'],['Invitations','members/invitations'],['Cancel invitation','members/invitations?open=cancelinv|i1'],['Audit log','members/log'],['Owner details','members/person/u1'],['Member permissions','members/person/u2'],['Remove member','members/person/u2?open=remove|u2'],['My access, as a member','members?org=CG']]],
+ ['Organization',[['Overview and settings','organization'],['Organization as a member','organization?org=CG'],['Leave organization','organization?org=CG&open=leave'],['Choose an organization','organizations'],['Create an organization','organizations/new']]],
+ ['Special states',[['No access','reports?org=CG'],['Page not found','purchases/P-0000']]]];
+/** Reads the sample organization, dialog and hold options from an address such as #/stock?open=adjust|p6 */
+let HOLD=false;
+function reviewOrg(tag){let o=ORGS.find(o=>o.tag===tag);if(!o){if(tag==='CG')o=buildCoastal();else if(tag==='HL')o=buildHarvest();else{o=blankOrg('org_sample0','Riverside Produce','u1');o.tag='EX';o.members=[{...ME,joined:TODAY,owner:true,perms:[]}]}ORGS.push(o)}if(o!==O){O=o;DP=DS=EDIT=null;Object.keys(TS).forEach(k=>delete TS[k])}}
+/** A dialog about a member or invitation that is no longer there can't open. */
+const openable=q=>{const[k,x]=q.split('|');return k in DLG&&(k==='remove'?O.members.some(m=>m.id===x&&!m.owner):k==='cancelinv'?O.invites.some(i=>i.id===x&&i.status==='Pending'):true)};
+function reviewDlg(){let d=$('#review');if(!d){d=document.createElement('dialog');d.id='review';d.setAttribute('aria-labelledby','rvt');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-rvx]'))return d.close();const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;d.close();if(a.getAttribute('href')===location.hash){e.preventDefault();route()}});d.addEventListener('input',()=>{const q=$('input',d).value.trim().toLowerCase();$$('section',d).forEach(s=>{const all=$('h3',s).textContent.toLowerCase().includes(q);$$('li',s).forEach(l=>l.hidden=!all&&!l.textContent.toLowerCase().includes(q));s.hidden=!$('li:not([hidden])',s)});$('.rvn',d).hidden=!!$('section:not([hidden])',d)})}
+  const cur=location.hash||'#/signin';d.innerHTML=`<div class="rvh"><div><div><h2 id="rvt">Pages</h2><p>For design review only, not part of the product.</p></div><button type="button" class="btn i g" data-rvx aria-label="Close">${ic('x')}</button></div><input type="search" placeholder="Find a page" aria-label="Find a page"></div>${PAGES.map(([c,l])=>`<section><h3>${c}</h3><ul>${l.map(([n,p])=>{const h='#/'+p+(/^(signin|join|organizations)/.test(p)||p.includes('org=')?'':(p.includes('?')?'&':'?')+'org=HL');return`<li><a href="${h}" ${h===cur||'#/'+p===cur?'aria-current="page"':''}>${n}<code>#/${p}</code></a></li>`}).join('')}</ul></section>`).join('')}<p class="rvn muted" style="padding:20px" hidden>No pages match. Try a shorter word.</p>`;d.showModal();$('[aria-current]',d)?.scrollIntoView({block:'center'})}
+{const b=document.createElement('button');b.type='button';b.className='rvb';b.innerHTML=ic('menu')+'Pages';b.setAttribute('aria-haspopup','dialog');b.title='All pages, for design review';b.onclick=reviewDlg;document.body.append(b)}
 /* ---------- Theme ---------- */
 let DARK=false;try{DARK=localStorage.getItem('st-theme')==='dark'}catch{}
 const paintTheme=()=>{document.documentElement.dataset.theme=DARK?'dark':'light'};paintTheme();
@@ -777,11 +821,11 @@ function shell(){const cr=crumbs(),cur=k=>ROUTE[0]===k?'aria-current="page"':'',
 let timer;
 function render(focus){RO.disconnect();clearTimeout(timer);const[a,b='']=ROUTE,y=$('.nav')?.scrollTop||0,v=(a==='signin'?(AV[b||'signin']||AV.signin)():a==='join'?(JV[b]||JV[''])():a==='organizations'?(b==='new'?vOrgNew():vOrgs()):shell());
   $('#root').innerHTML=v;if($('.nav'))$('.nav').scrollTop=y;mountCharts();calcP();calcS();permDiff();invSum();hideTip();
-  if(a==='signin'&&b==='confirming')timer=setTimeout(signedIn,1500);
+  if(a==='signin'&&b==='confirming'&&!HOLD)timer=setTimeout(signedIn,1500);
   const h=$('h1');document.title=(h?h.textContent+' – ':'')+'Seasonal Trade';if(focus){scrollTo(0,0);(b==='code'?$('[data-otp]'):h)?.focus({preventScroll:true})}}
 /** Continues straight to the organizations, with a short message instead of a confirmation page. */
 const signedIn=()=>{location.hash='#/organizations';toast('Signed in as '+(AUTH.email||ME.email))};
-function route(){let r=(location.hash.replace(/^#\/?/,'')||'signin').split('/');if(r[0]==='main')return;if(r[0]==='dashboard'&&r[1]){const o=ORGS.find(o=>o.id===r[1]);if(o)O=o;r=['dashboard']}closeDlg();if(r[1]!=='invite')INV={email:'',perms:[]};if(r[0]!=='members')EDIT=null;$('.scrim')?.remove();LOADING=false;clearTimeout(loadT);ROUTE=r;preset(r);render(true)}
+function route(){const[path,qs]=location.hash.replace(/^#\/?/,'').split('?'),opt=new URLSearchParams(qs||'');HOLD=opt.has('hold');if(['HL','CG','EX'].includes(opt.get('org')))reviewOrg(opt.get('org'));let r=(path||'signin').split('/');if(r[0]==='main')return;if(r[0]==='dashboard'&&r[1]){const o=ORGS.find(o=>o.id===r[1]);if(o)O=o;r=['dashboard']}closeDlg();if(r[1]!=='invite')INV={email:'',perms:[]};if(r[0]!=='members')EDIT=null;$('.scrim')?.remove();LOADING=false;clearTimeout(loadT);ROUTE=r;preset(r);render(true);const dq=opt.get('open');if(dq&&openable(dq))A.open(dq)}
 const again=()=>{const y=scrollY;render();scrollTo(0,y)},bump=()=>{O.rev++};
 
 /* ---------- Dialogs ---------- */
